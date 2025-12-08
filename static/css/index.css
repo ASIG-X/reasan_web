@@ -556,7 +556,7 @@ img {
   flex-direction: column;
   gap: 2rem;
   max-width: 900px;
-  margin: 0 auto;
+  margin: 1.5rem auto 0;
 }
 
 .youtube-card {
