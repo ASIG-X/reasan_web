@@ -1,46 +1,88 @@
-body {
-  font-family: 'Noto Sans', sans-serif;
+/* ==========================================================================
+   REASAN - Modern Research Paper Website
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-text: #1f2937;
+  --color-text-light: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-link: #2563eb;
+  --color-link-hover: #1d4ed8;
+
+  --font-serif: 'Libre Baskerville', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Source Code Pro', 'SF Mono', 'Consolas', monospace;
+
+  --sidebar-width-collapsed: 60px;
+  --sidebar-width-expanded: 250px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
 }
 
-/* COMMENTED OUT - Make navbar fixed with clean style and slightly increased height */
-/*
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1001;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
-  min-height: 4.5rem;
-  height: 4.5rem;
+/* --------------------------------------------------------------------------
+   Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
   padding: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
-.navbar .container {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  max-width: none !important;
-  width: 100% !important;
-}
-*/
-
-/* Remove padding from body since navbar is removed */
-body {
-  padding-top: 0;
-  /* Changed from 4.5rem to 0 */
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
-/* Sidebar Styles */
+a:hover {
+  color: var(--color-link-hover);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar Styles (PRESERVED - DO NOT MODIFY)
+   -------------------------------------------------------------------------- */
 .sidebar {
   position: fixed;
   top: 0;
-  /* Changed from 4.5rem to 0 - now starts at top */
   left: 0;
   height: 100vh;
-  /* Changed from calc(100vh - 4.5rem) to 100vh */
   width: 60px;
   background: #ffffff;
   border-right: 1px solid #e5e5e5;
@@ -54,7 +96,6 @@ body {
   width: 250px;
 }
 
-/* Add hover expansion - but only when not manually expanded */
 .sidebar:not(.expanded):hover {
   width: 250px;
 }
@@ -68,16 +109,6 @@ body {
   opacity: 1;
   transform: translateX(0);
 }
-
-/* Remove the conflicting general hover rule that was interfering */
-/* .sidebar:hover {
-  width: 250px;
-}
-
-.sidebar:hover .sidebar-link span {
-  opacity: 1;
-  transform: translateX(0);
-} */
 
 .sidebar:hover {
   width: 250px;
@@ -95,12 +126,9 @@ body {
 .sidebar-content {
   padding-top: 20px;
   padding-bottom: 20px;
-  /* Reduced from 80px since no toggle button */
   height: 100%;
-  /* Changed from calc(100% - 80px) to use full height */
   overflow: hidden;
   width: 100%;
-  /* Ensure content doesn't exceed sidebar width */
 }
 
 .sidebar-nav ul {
@@ -108,13 +136,11 @@ body {
   padding: 0;
   margin: 0;
   width: 100%;
-  /* Ensure nav doesn't exceed parent width */
 }
 
 .sidebar-nav li {
   margin: 0;
   width: 100%;
-  /* Ensure list items don't exceed parent width */
 }
 
 .sidebar-link {
@@ -128,9 +154,7 @@ body {
   white-space: nowrap;
   font-weight: 500;
   width: 100%;
-  /* Ensure links don't exceed parent width */
   box-sizing: border-box;
-  /* Include padding in width calculation */
 }
 
 .sidebar-link i {
@@ -143,9 +167,7 @@ body {
 .sidebar-link span {
   margin-left: 15px;
   opacity: 0;
-  /* Changed back from 1 to 0 - hidden by default */
   transform: translateX(-20px);
-  /* Changed back from translateX(0) to translateX(-20px) - off position by default */
   transition: all 0.3s ease;
 }
 
@@ -190,260 +212,6 @@ body {
   transform: scaleY(1);
 }
 
-/* Add separator styling for sidebar */
-.sidebar-separator {
-  border-top: 1px solid #e5e5e5;
-  margin: 10px 15px;
-  width: calc(100% - 30px);
-  /* Prevent separator from causing overflow */
-}
-
-/* Add some padding to main content to account for sidebar */
-.main-content {
-  margin-left: 60px;
-  /* Changed back from 250px to 60px - account for collapsed sidebar */
-  transition: margin-left 0.3s ease;
-}
-
-.main-content.expanded {
-  margin-left: 250px;
-}
-
-/* Add fixed left margin to all main content areas */
-.hero,
-.section,
-.footer {
-  margin-left: 60px;
-  /* Changed back from 250px to 60px - account for collapsed sidebar */
-  transition: margin-left 0.3s ease;
-}
-
-/* Add expanded state styles for hero, section, footer */
-.hero.expanded,
-.section.expanded,
-.footer.expanded {
-  margin-left: 250px;
-}
-
-/* Also ensure elements with both hero and section classes are covered */
-.hero.section.expanded {
-  margin-left: 250px;
-}
-
-/* COMMENTED OUT - Update navbar item styling */
-/*
-.navbar-item {
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  color: #5a5a5a;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.navbar-item:hover {
-  color: #1976d2;
-  background: transparent;
-}
-*/
-
-.footer .icon-link {
-  font-size: 25px;
-  color: #000;
-}
-
-.link-block a {
-  margin-top: 5px;
-  margin-bottom: 5px;
-}
-
-.dnerf {
-  font-variant: small-caps;
-}
-
-
-.teaser .hero-body {
-  padding-top: 0;
-  padding-bottom: 3rem;
-}
-
-.teaser {
-  font-family: 'Google Sans', sans-serif;
-}
-
-
-.publication-title {}
-
-.publication-banner {
-  max-height: parent;
-
-}
-
-.publication-banner video {
-  position: relative;
-  left: auto;
-  top: auto;
-  transform: none;
-  object-fit: fit;
-}
-
-.publication-header .hero-body {}
-
-.publication-title {
-  font-family: 'Google Sans', sans-serif;
-}
-
-.publication-authors {
-  font-family: 'Google Sans', sans-serif;
-}
-
-.publication-venue {
-  color: #555;
-  width: fit-content;
-  font-weight: bold;
-}
-
-.publication-awards {
-  color: #ff3860;
-  width: fit-content;
-  font-weight: bolder;
-}
-
-.publication-authors {}
-
-.publication-authors a {
-  color: hsl(204, 86%, 53%) !important;
-}
-
-.publication-authors a:hover {
-  text-decoration: underline;
-}
-
-.author-block {
-  display: inline-block;
-}
-
-.publication-banner img {}
-
-.publication-authors {
-  /*color: #4286f4;*/
-}
-
-.publication-video {
-  position: relative;
-  width: 100%;
-  height: 0;
-  padding-bottom: 56.25%;
-
-  overflow: hidden;
-  border-radius: 10px !important;
-}
-
-.publication-video iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.publication-body img {}
-
-.results-carousel {
-  overflow: hidden;
-}
-
-.results-carousel .item {
-  margin: 5px;
-  overflow: hidden;
-  padding: 20px;
-  font-size: 0;
-}
-
-.results-carousel video {
-  margin: 0;
-}
-
-.slider-pagination .slider-page {
-  background: #000000;
-}
-
-.eql-cntrb {
-  font-size: smaller;
-}
-
-.video-title {
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  font-size: x-large;
-  text-align: center;
-  display: table;
-}
-
-@media only screen and (max-width: 770px) {
-  .hide-if-small {
-    display: none;
-  }
-}
-
-.carousel-item-div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 50px;
-  padding-top: 0px;
-}
-
-.logo {
-  max-height: 3rem !important;
-  width: auto;
-}
-
-.navbar {
-  box-shadow: 0 1px 1px rgba(10, 10, 10, 0.3);
-}
-
-.navbar-item {
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
-.publication-venue-bmvc {
-  color: rgb(255, 97, 97);
-  font-weight: bold;
-  font-size: x-large;
-}
-
-.small-text {
-  font-size: medium;
-}
-
-/* Ensure navbar brand starts from very left with small margin */
-.navbar-brand {
-  margin-left: 0 !important;
-}
-
-.navbar-brand .navbar-item {
-  padding-left: 1rem !important;
-  margin-left: 0 !important;
-}
-
-/* Ensure navbar end aligns to very right */
-.navbar-end {
-  margin-right: 1rem !important;
-}
-
-.navbar-end .navbar-item {
-  padding-right: 0.75rem;
-}
-
-/* Hide hamburger button on desktop since sidebar is always visible */
-.navbar-burger {
-  display: none !important;
-}
-
-/* Add special styling for logo in sidebar */
 .sidebar-logo {
   display: flex;
   align-items: center;
@@ -464,9 +232,7 @@ body {
 
 .sidebar-logo img {
   width: 42px;
-  /* Reduced from 48px - smaller when collapsed */
   height: 42px;
-  /* Reduced from 48px - smaller when collapsed */
   min-width: 42px;
   transition: all 0.3s ease;
   margin-bottom: 4px;
@@ -478,21 +244,17 @@ body {
   transform: scale(0.8);
   transition: all 0.3s ease;
   font-size: 14px;
-  /* TEXT SIZE UNCHANGED */
   font-weight: 700;
   line-height: 1;
 }
 
-/* Expand the logo when sidebar is expanded */
 .sidebar.expanded .sidebar-logo {
   padding: 25px 20px;
 }
 
 .sidebar.expanded .sidebar-logo img {
   width: 64px;
-  /* UNCHANGED - stays large when expanded */
   height: 64px;
-  /* UNCHANGED - stays large when expanded */
   margin-bottom: 8px;
 }
 
@@ -500,19 +262,15 @@ body {
   opacity: 1;
   transform: scale(1);
   font-size: 24px;
-  /* TEXT SIZE UNCHANGED */
 }
 
-/* Also expand on hover */
 .sidebar:not(.expanded):hover .sidebar-logo {
   padding: 25px 20px;
 }
 
 .sidebar:not(.expanded):hover .sidebar-logo img {
   width: 64px;
-  /* UNCHANGED - stays large when hovered */
   height: 64px;
-  /* UNCHANGED - stays large when hovered */
   margin-bottom: 8px;
 }
 
@@ -520,13 +278,405 @@ body {
   opacity: 1;
   transform: scale(1);
   font-size: 24px;
-  /* TEXT SIZE UNCHANGED */
 }
 
-/* Mobile responsiveness fixes */
-@media only screen and (max-width: 1023px) {
+/* --------------------------------------------------------------------------
+   Main Content Layout
+   -------------------------------------------------------------------------- */
+.main-content {
+  margin-left: var(--sidebar-width-collapsed);
+  min-height: 100vh;
+  transition: margin-left var(--transition-normal);
+}
 
-  /* Keep sidebar visible but make it smaller on smaller screens */
+/* --------------------------------------------------------------------------
+   Container
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+}
+
+.teaser-video {
+  margin-top: 2.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.teaser-video video {
+  width: 100%;
+  display: block;
+}
+
+.paper-title {
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 0.5rem;
+  line-height: 1.1;
+}
+
+.paper-subtitle {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+  margin: 0 0 1.75rem;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Authors
+   -------------------------------------------------------------------------- */
+.authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.author {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-link);
+  transition: color var(--transition-fast);
+}
+
+.author:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+.author sup {
+  font-size: 0.7em;
+  margin-left: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Affiliations
+   -------------------------------------------------------------------------- */
+.affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.affiliation {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+}
+
+.affiliation sup {
+  font-size: 0.7em;
+  margin-right: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Action Buttons
+   -------------------------------------------------------------------------- */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn i {
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #374151;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   Content Sections
+   -------------------------------------------------------------------------- */
+.content-section {
+  padding: 3rem 0;
+}
+
+.content-section.alt-bg {
+  background: var(--color-bg-alt);
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.section-description {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+  text-align: center;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Pipeline Image
+   -------------------------------------------------------------------------- */
+.pipeline-image {
+  text-align: center;
+}
+
+.pipeline-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.subsection-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 2.5rem 0 1rem;
+  text-align: center;
+}
+
+.training-video {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.training-video video {
+  width: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Video Grid
+   -------------------------------------------------------------------------- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.video-card {
+  background: var(--color-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.video-wrapper video {
+  width: 100%;
+  display: block;
+}
+
+.video-label {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+@media only screen and (max-width: 600px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   YouTube Videos
+   -------------------------------------------------------------------------- */
+.youtube-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.youtube-card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.youtube-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  /* 16:9 aspect ratio */
+}
+
+.youtube-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Abstract
+   -------------------------------------------------------------------------- */
+.abstract-text {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.abstract-text p {
+  margin: 0 0 1rem;
+}
+
+.abstract-text p:last-child {
+  margin-bottom: 0;
+}
+
+.inline-link {
+  color: var(--color-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inline-link:hover {
+  color: var(--color-link-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Citation Block
+   -------------------------------------------------------------------------- */
+.citation-block {
+  position: relative;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.citation-block pre {
+  margin: 0;
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+
+.citation-block code {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--color-text-light);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.copy-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: 2rem 0;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsiveness - Sidebar (PRESERVED)
+   -------------------------------------------------------------------------- */
+@media only screen and (max-width: 1023px) {
   .sidebar {
     width: 50px;
     display: block;
@@ -537,38 +687,29 @@ body {
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
   }
 
-  /* Fix hover expansion on mobile to use mobile width */
   .sidebar:not(.expanded):hover {
     width: 200px;
   }
 
-  /* Adjust sidebar link padding for mobile collapsed state */
   .sidebar-link {
     padding: 8px 5px;
-    /* Further reduced padding to ensure icons fit */
     justify-content: center;
     min-height: 40px;
-    /* Ensure minimum touch target */
   }
 
   .sidebar-link i {
     font-size: 14px;
     min-width: 14px;
-    /* Reduced min-width to prevent overflow */
     margin: 0;
-    /* Remove any margin that might push icons left */
   }
 
   .sidebar-link span {
     display: none;
-    /* Hide text completely when collapsed on mobile to prevent layout issues */
   }
 
-  /* When expanded, restore normal padding and alignment */
   .sidebar.expanded .sidebar-link,
   .sidebar:not(.expanded):hover .sidebar-link {
     padding: 12px 15px;
-    /* Reduced from 15px 20px for mobile */
     justify-content: flex-start;
   }
 
@@ -581,88 +722,51 @@ body {
   .sidebar.expanded .sidebar-link span,
   .sidebar:not(.expanded):hover .sidebar-link span {
     display: inline;
-    /* Show text when expanded */
   }
 
-  /* Fix logo sizing for mobile */
   .sidebar-logo {
     padding: 8px 5px !important;
     min-height: 65px;
-    /* Increased to accommodate larger logo */
   }
 
   .sidebar-logo img {
     width: 34px !important;
-    /* Reduced from 38px - smaller when collapsed on mobile */
     height: 34px !important;
-    /* Reduced from 38px - smaller when collapsed on mobile */
     margin-bottom: 3px !important;
     object-fit: contain !important;
     max-width: 34px !important;
     max-height: 34px !important;
   }
 
-  /* Mobile expanded/hover sizes remain unchanged */
   .sidebar.expanded .sidebar-logo img,
   .sidebar:not(.expanded):hover .sidebar-logo img {
     width: 58px !important;
-    /* UNCHANGED - stays large when expanded */
     height: 58px !important;
-    /* UNCHANGED - stays large when expanded */
     margin-bottom: 8px !important;
     object-fit: contain !important;
     max-width: 58px !important;
     max-height: 58px !important;
   }
 
-  /* Fix hamburger button visibility on mobile */
   .sidebar-toggle {
     display: none !important;
   }
 
-  /* Adjust sidebar content for mobile without hamburger button */
   .sidebar-content {
     padding-bottom: 20px !important;
-    /* Remove extra bottom padding */
     height: 100% !important;
-    /* Use full height */
   }
 
-  /* Adjust separator for mobile */
-  .sidebar-separator {
-    margin: 5px 8px;
-    /* Smaller margin for mobile */
-    width: calc(100% - 16px);
-  }
-
-  /* Make sidebar overlay content on mobile instead of pushing it */
   .sidebar {
     z-index: 1010;
-    /* Ensure sidebar is above content */
   }
 
-  /* Keep small margin to accommodate collapsed sidebar, but don't increase it when expanded */
-  .hero,
-  .section,
-  .footer,
   .main-content {
     margin-left: 50px !important;
-    /* Fixed margin for collapsed sidebar width */
     transition: none !important;
-    /* Disable transitions */
-  }
-
-  /* Ensure expanded state doesn't affect margins on mobile */
-  .hero.expanded,
-  .section.expanded,
-  .footer.expanded,
-  .main-content.expanded {
-    margin-left: 50px !important;
-    /* Keep same margin even when expanded */
   }
 }
 
-/* Add a specific breakpoint for very narrow screens */
 @media only screen and (max-width: 768px) {
   .sidebar {
     width: 45px;
@@ -681,33 +785,26 @@ body {
   .sidebar-logo {
     padding: 8px 3px !important;
     min-height: 60px;
-    /* Increased to accommodate larger logo */
   }
 
   .sidebar-logo img {
     width: 28px !important;
-    /* Reduced from 32px - smaller when collapsed on very narrow screens */
     height: 28px !important;
-    /* Reduced from 32px - smaller when collapsed on very narrow screens */
     margin-bottom: 3px !important;
     object-fit: contain !important;
     max-width: 28px !important;
     max-height: 28px !important;
   }
 
-  /* When expanded on very narrow screens */
   .sidebar.expanded .sidebar-logo,
   .sidebar:not(.expanded):hover .sidebar-logo {
     padding: 20px 12px !important;
-    /* Slightly increased padding for larger logo */
   }
 
   .sidebar.expanded .sidebar-logo img,
   .sidebar:not(.expanded):hover .sidebar-logo img {
     width: 48px !important;
-    /* Increased from 42px - LOGO ONLY */
     height: 48px !important;
-    /* Increased from 42px - LOGO ONLY */
     object-fit: contain !important;
     max-width: 48px !important;
     max-height: 48px !important;
@@ -716,7 +813,105 @@ body {
   .sidebar.expanded .sidebar-logo span,
   .sidebar:not(.expanded):hover .sidebar-logo span {
     font-size: 16px !important;
-    /* TEXT SIZE UNCHANGED */
     display: inline !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsiveness - Content
+   -------------------------------------------------------------------------- */
+@media only screen and (max-width: 768px) {
+  .main-content {
+    margin-left: 45px !important;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .hero-section {
+    padding: 4rem 0 3rem;
+  }
+
+  .paper-title {
+    font-size: 2.5rem;
+  }
+
+  .paper-subtitle {
+    font-size: 1.15rem;
+  }
+
+  .authors {
+    gap: 0.25rem 1rem;
+  }
+
+  .author {
+    font-size: 1rem;
+  }
+
+  .affiliations {
+    gap: 0.25rem 1.5rem;
+  }
+
+  .affiliation {
+    font-size: 0.9rem;
+  }
+
+  .action-buttons {
+    gap: 0.75rem;
+  }
+
+  .btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .content-section {
+    padding: 3.5rem 0;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .abstract-text {
+    font-size: 1rem;
+  }
+
+  .citation-block pre {
+    padding: 1rem;
+  }
+
+  .citation-block code {
+    font-size: 0.75rem;
+  }
+
+  .copy-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .paper-title {
+    font-size: 2rem;
+  }
+
+  .paper-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 200px;
+    justify-content: center;
   }
 }

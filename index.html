@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="REASAN" />
   <meta property="og:description" content="REASAN: Learning Reactive Safe Navigation for Legged Robots" />
   <meta property="og:url" content="" />
 
   <title>REASAN</title>
   <link rel="icon" type="image/x-icon" href="static/images/graduation-cap.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <!-- Replace local Font Awesome with CDN -->
+  <!-- Modern fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <!-- Remove local Font Awesome JS -->
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+  <!-- Styles -->
+  <link rel="stylesheet" href="static/css/index.css">
 </head>
 
 <body>
@@ -46,348 +45,241 @@
           <!-- Content navigation for this page -->
           <li><a href="#home" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a></li>
           <li><a href="#abstract" class="sidebar-link"><i class="fas fa-file-alt"></i><span>Abstract</span></a></li>
-          <li><a href="#complex-queries" class="sidebar-link"><i class="fas fa-code"></i><span>
-                System Pipeline </span></a></li>
-          <li><a href="#citation" class="sidebar-link"><i class="fas fa-quote-right"></i><span>Videos</span></a></li>
+          <li><a href="#pipeline" class="sidebar-link"><i class="fas fa-project-diagram"></i><span>Pipeline</span></a>
+          </li>
+          <li><a href="#videos" class="sidebar-link"><i class="fas fa-video"></i><span>Videos</span></a></li>
+          <li><a href="#citation" class="sidebar-link"><i class="fas fa-quote-right"></i><span>Citation</span></a></li>
         </ul>
       </nav>
     </div>
-    <!-- Removed hamburger button -->
   </div>
 
-  <section class="hero" id="home">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">REASAN: Learning Reactive Safe Navigation for Legged Robots</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <a href="https://asig-x.github.io/qihao-yuan/" target="_blank">Qihao Yuan</a><sup>*</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://asig-x.github.io/ziyu-cao/" target="_blank">Ziyu Cao</a><sup>†</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://www.rug.nl/staff/m.cao/?lang=en" target="_blank">Ming Cao</a><sup>*</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://kailaili.github.io/" target="_blank">Kailai Li</a><sup>*</sup>,
-              </span>
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <h1 class="paper-title">REASAN</h1>
+        <p class="paper-subtitle">Learning Reactive Safe Navigation for Legged Robots</p>
+
+        <!-- Authors -->
+        <div class="authors">
+          <a href="https://asig-x.github.io/qihao-yuan/" target="_blank" class="author">Qihao Yuan<sup>*</sup></a>
+          <a href="https://asig-x.github.io/ziyu-cao/" target="_blank" class="author">Ziyu Cao<sup>†</sup></a>
+          <a href="https://www.rug.nl/staff/m.cao/?lang=en" target="_blank" class="author">Ming Cao<sup>*</sup></a>
+          <a href="https://kailaili.github.io/" target="_blank" class="author">Kailai Li<sup>*</sup></a>
+        </div>
+
+        <!-- Affiliations -->
+        <div class="affiliations">
+          <span class="affiliation"><sup>*</sup>University of Groningen</span>
+          <span class="affiliation"><sup>†</sup>Linköping University</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <a href="https://github.com/ASIG-X/REASAN" target="_blank" class="btn btn-primary">
+            <i class="fab fa-github"></i>
+            <span>Code</span>
+          </a>
+          <a href="" target="_blank" class="btn btn-secondary">
+            <i class="ai ai-arxiv"></i>
+            <span>arXiv</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=ivkr86J3R7g" target="_blank" class="btn btn-secondary">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+          </a>
+        </div>
+
+        <!-- Teaser Video -->
+        <div class="teaser-video">
+          <video autoplay muted loop playsinline>
+            <source src="static/videos/web_FBG.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section class="content-section" id="abstract">
+      <div class="container">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract-text">
+          <p>
+            We present a novel modularized end-to-end framework for legged reactive navigation in complex dynamic
+            environments using a single light detection and ranging (LiDAR) sensor. The system comprises four
+            simulation-trained modules: three reinforcement-learning (RL) policies for locomotion, safety shielding, and
+            navigation, and a transformer-based exteroceptive estimator that processes raw point-cloud inputs. This
+            modular decomposition of complex legged motor-control tasks enables lightweight neural networks with simple
+            architectures, trained using standard RL practices with targeted reward shaping and curriculum design,
+            without reliance on heuristics or sophisticated policy-switching mechanisms. We conduct comprehensive
+            ablations to validate our design choices and demonstrate improved robustness compared to existing approaches
+            in challenging navigation tasks. The resulting reactive safe navigation (REASAN) system achieves fully
+            onboard and real-time reactive navigation across both single- and multi-robot settings in complex
+            environments. We release our training and deployment code at <a
+              href="https://anonymous.4open.science/r/BEC1/" target="_blank" class="inline-link">here</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pipeline Section -->
+    <section class="content-section alt-bg" id="pipeline">
+      <div class="container">
+        <h2 class="section-title">System Pipeline</h2>
+        <div class="training-video">
+          <video controls playsinline>
+            <source src="static/videos/web_training.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="content-section" id="videos">
+      <div class="container">
+        <h2 class="section-title">Experiments</h2>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video autoplay muted loop playsinline>
+                <source src="static/videos/web_static.mp4" type="video/mp4">
+              </video>
             </div>
+            <h3 class="video-label">Static Obstacles</h3>
+          </div>
 
-            <div class="is-size-5 publication-authors">
-              <sup>*</sup>
-              <span class="author-block">University of Groningen</span>
-              &nbsp;&nbsp;&nbsp;
-              <sup>†</sup>
-              <span class="author-block">Linköping University</span>
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video autoplay muted loop playsinline>
+                <source src="static/videos/web_dynamic.mp4" type="video/mp4">
+              </video>
             </div>
+            <h3 class="video-label">Dynamic Obstacles</h3>
+          </div>
 
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- Arxiv PDF link -->
-                <!-- <span class="link-block">
-                  <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span> -->
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video autoplay muted loop playsinline>
+                <source src="static/videos/web_lowlight.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Low-Light Environment</h3>
+          </div>
 
-                <!-- Supplementary PDF link -->
-                <!-- <span class="link-block">
-                  <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Supplementary</span>
-                  </a>
-                </span> -->
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video autoplay muted loop playsinline>
+                <source src="static/videos/web_deadend.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Dead-End Navigation</h3>
+          </div>
 
-                <!-- Github link -->
-                <span class="link-block">
-                  <a href="https://github.com/sunsleaf/CSVG" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video autoplay muted loop playsinline>
+                <source src="static/videos/web_ball.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Ball Avoidance</h3>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2411.14594" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://www.youtube.com/watch?v=NnKInCxM028" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                    </span>
-                    <span>YouTube</span>
-                  </a>
-                </span>
-              </div>
+    <!-- YouTube Videos Section -->
+    <section class="content-section alt-bg" id="youtube-videos">
+      <div class="container">
+        <h2 class="section-title">Full Demo Videos</h2>
+        <div class="youtube-grid">
+          <div class="youtube-card">
+            <div class="youtube-wrapper">
+              <iframe src="https://www.youtube.com/embed/vlmuTZDyUOY" title="REASAN Demo 2" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Video carousel -->
-  <section class="hero is-small" id="gallery">
-    <div class="hero-body">
-      <div class="container is-max-desktop has-text-centered">
-        <video poster="" id="video1" autoplay muted loop playsinline
-          style="max-width: 80%; width: 80%; border-radius: 16px;">
-          <!-- Your video file here -->
-          <source src="static/videos/web_FBG.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </section>
-  <!-- End video carousel -->
-
-  <!-- Paper abstract -->
-  <!-- remove the "section" class to enable the dynamic offset -->
-  <section class="hero is-light" id="abstract">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              We present a novel modularized end-to-end framework for legged reactive navigation in complex dynamic
-              environments using a single light detection and ranging (LiDAR) sensor. The system comprises four
-              simulation-trained modules: three reinforcement-learning (RL) policies for locomotion, safety shielding,
-              and navigation, and a transformer-based exteroceptive estimator that processes raw point-cloud inputs.
-              This modular decomposition of complex legged motor-control tasks enables lightweight neural networks with
-              simple architectures, trained using standard RL practices with targeted reward shaping and curriculum
-              design, without reliance on heuristics or sophisticated policy-switching mechanisms. We conduct
-              comprehensive ablations to validate our design choices and demonstrate improved robustness compared to
-              existing approaches in challenging navigation tasks. The resulting reactive safe navigation (REASAN)
-              system achieves fully onboard and real-time reactive navigation across both single- and multi-robot
-              settings in complex environments. We release our training and deployment code
-              <a href="https://anonymous.4open.science/r/BEC1/" target="_blank"
-                style="color: #3273dc; font-weight: 600; text-decoration: underline;">here</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End paper abstract -->
-
-  <!-- Video carousel -->
-  <section class="hero is-small" id="complex-queries">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="has-text-centered">
-          <h3 class="title is-5">Handling More Complex Queries</h3>
-          <div>Here we demonstrate queries using min/max constraints, negative variables and counting-based logics.
-          </div>
-          <div id="results-carousel" class="carousel results-carousel hide-if-small has-text-justified">
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_20_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the table without monitors on it.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_21_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the desk without any backpack on it.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_22_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the second chair from the copier.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_23_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the third chair away from the table with a lamp on it.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_24_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the tall trash can. the trash can is under the sink counter.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_25_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the table is the closest one to the entrance door. the table is light brown and square.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_26_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    a black desk chair. it is the one closest to the black bin.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_27_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the chair is a dark black or grey color. it is the chair closest to the door.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_28_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    there are black plastic chairs around the kitchen table. look for the one closest to the
-                    refrigerator.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End video carousel -->
-
-  <!-- BibTex citation -->
-  <section class="section" id="citation">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{yuan2024solvingzeroshot3dvisual,
-      title={Solving Zero-Shot 3D Visual Grounding as Constraint Satisfaction Problems}, 
-      author={Qihao Yuan and Jiaming Zhang and Kailai Li and Rainer Stiefelhagen},
-      year={2024},
-      eprint={2411.14594},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2411.14594}, 
+    <!-- Citation Section -->
+    <section class="content-section" id="citation">
+      <div class="container">
+        <h2 class="section-title">Citation</h2>
+        <div class="citation-block">
+          <pre><code>@misc{yuan2024reasan,
+    title={REASAN: Learning Reactive Safe Navigation for Legged Robots}, 
+    author={Qihao Yuan, Ziyu Cao, Ming Cao, Kailai Li},
+    year={2025},
+    eprint={},
+    archivePrefix={arXiv},
+    primaryClass={cs.RO},
+    url={}, 
 }</code></pre>
-    </div>
-  </section>
-  <!--End BibTex citation -->
-
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-
-            <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-                target="_blank">Academic Project Page Template</a> which was adopted from the <a
-                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you link back to this page in the
-              footer. <br> This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-
-          </div>
+          <button class="copy-btn" onclick="copyBibtex()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
         </div>
       </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- Statcounter tracking code -->
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2024 REASAN Project. Built with ❤️ by the ASIG Lab.</p>
+      </div>
+    </footer>
 
-  <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+  </main>
 
-  <!-- End of Statcounter Code -->
+  <script>
+    function copyBibtex() {
+      const code = document.querySelector('.citation-block code').textContent;
+      const btn = document.querySelector('.copy-btn');
+
+      // Try modern clipboard API first
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+          }, 2000);
+        }).catch(() => {
+          fallbackCopy(code, btn);
+        });
+      } else {
+        fallbackCopy(code, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      // Fallback for older browsers or non-HTTPS
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        }, 2000);
+      } catch (err) {
+        btn.innerHTML = '<i class="fas fa-times"></i> Failed';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        }, 2000);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
 
 </body>
 
