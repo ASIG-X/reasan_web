@@ -3,29 +3,11 @@
 
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="3DVG">
-  <meta property="og:title" content="CSVG" />
-  <meta property="og:description" content="Constraint Satisfaction Visual Grounding" />
-  <meta property="og:url" content="https://sunsleaf.github.io/CSVG/" />
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/images/pipeline.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:title" content="REASAN" />
+  <meta property="og:description" content="REASAN: Learning Reactive Safe Navigation for Legged Robots" />
+  <meta property="og:url" content="" />
 
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="3DVG;LLM">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-  <title>CSVG</title>
+  <title>REASAN</title>
   <link rel="icon" type="image/x-icon" href="static/images/graduation-cap.png">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
@@ -47,38 +29,6 @@
 
 <body>
 
-  <!-- COMMENTED OUT - Navbar -->
-  <!--
-  <nav class="navbar" role="navigation" aria-label="main navigation">
-    <div class="container">
-      <div class="navbar-brand">
-        <a class="navbar-item" href="#">
-          <img src="static/images/asig_logo.png" alt="Left Logo" class="logo">
-        </a>
-
-        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </a>
-      </div>
-
-      <div class="navbar-menu">
-        <div class="navbar-start">
-          <a class="navbar-item" href="https://asig-x.github.io/">
-            ASIG Lab
-          </a>
-        </div>
-        <div class="navbar-end">
-          <a class="navbar-item" href="#">
-            <img src="static/images/rug_logo.png" alt="Right Logo" class="logo">
-          </a>
-        </div>
-      </div>
-    </div>
-  </nav>
-  -->
-
   <!-- Sidebar Navigation -->
   <!-- choose your icons here: https://fontawesome.com/icons -->
   <div class="sidebar" id="sidebar">
@@ -95,20 +45,10 @@
 
           <!-- Content navigation for this page -->
           <li><a href="#home" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a></li>
-          <li><a href="#gallery" class="sidebar-link"><i class="fas fa-images"></i><span>Gallery</span></a></li>
           <li><a href="#abstract" class="sidebar-link"><i class="fas fa-file-alt"></i><span>Abstract</span></a></li>
-          <li><a href="#complex-queries" class="sidebar-link"><i class="fas fa-code"></i><span>Complex
-                Queries</span></a></li>
-          <li><a href="#citation" class="sidebar-link"><i class="fas fa-quote-right"></i><span>Citation</span></a></li>
-
-          <!-- Separator line -->
-          <li>
-            <div class="sidebar-separator"></div>
-          </li>
-
-          <!-- Page navigation -->
-          <li><a href="evaluations.html" class="sidebar-link external-link"><i
-                class="fas fa-chart-bar"></i><span>Evaluations</span></a></li>
+          <li><a href="#complex-queries" class="sidebar-link"><i class="fas fa-code"></i><span>
+                System Pipeline </span></a></li>
+          <li><a href="#citation" class="sidebar-link"><i class="fas fa-quote-right"></i><span>Videos</span></a></li>
         </ul>
       </nav>
     </div>
@@ -120,32 +60,29 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Solving Zero-Shot 3D Visual Grounding as Constraint Satisfaction
-              Problems</h1>
+            <h1 class="title is-1 publication-title">REASAN: Learning Reactive Safe Navigation for Legged Robots</h1>
             <div class="is-size-5 publication-authors">
               <!-- Paper authors -->
               <span class="author-block">
-                <a href="" target="_blank">Qihao Yuan</a><sup>†</sup>,
+                <a href="https://asig-x.github.io/qihao-yuan/" target="_blank">Qihao Yuan</a><sup>*</sup>,
               </span>
               <span class="author-block">
-                <a href="https://kailaili.github.io/" target="_blank">Kailai Li</a><sup>†,*</sup>,
+                <a href="https://asig-x.github.io/ziyu-cao/" target="_blank">Ziyu Cao</a><sup>†</sup>,
               </span>
               <span class="author-block">
-                <a href="https://jamycheung.github.io/" target="_blank">Jiaming Zhang</a><sup>‡,*</sup>,
+                <a href="https://www.rug.nl/staff/m.cao/?lang=en" target="_blank">Ming Cao</a><sup>*</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://kailaili.github.io/" target="_blank">Kailai Li</a><sup>*</sup>,
               </span>
             </div>
 
             <div class="is-size-5 publication-authors">
-              <sup>†</sup>
-              <span class="author-block">University of Groningen</span>
-              <br />
-              <sup>‡</sup>
-              <span class="author-block">Karlsruhe Institute of Technology</span>
-              <br />
               <sup>*</sup>
-              <span class="author-block small-text">Corresponding authors with equal contribution</span>
-              <br /><br />
-              <span class="publication-venue-bmvc">Accepted at BMVC 2025</span>
+              <span class="author-block">University of Groningen</span>
+              &nbsp;&nbsp;&nbsp;
+              <sup>†</sup>
+              <span class="author-block">Linköping University</span>
             </div>
 
             <div class="column has-text-centered">
@@ -214,163 +151,14 @@
   <!-- Video carousel -->
   <section class="hero is-small" id="gallery">
     <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="has-text-centered">
-          <h2 class="title is-3">Gallery</h2>
-          <div id="results-carousel" class="carousel results-carousel hide-if-small has-text-justified">
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_00_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    this is a lamp. its white in color to the left of burgundy drapes.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_01_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    there is a rectangular whiteboard. it is on the wall and to the left of a monitor.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_02_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    these are the curtains over the windows. they are just behind the bed.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_03_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    this is a dresser in the bedroom. it is near the right foot of the bed.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_04_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the monitor is next to the leftmost window. the monitor is black and rectangular.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_05_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    the armchair is beige colored. it is to the left of the window.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_06_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    this is a brown bench. it is to the left of another bench.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_07_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    there is a silver table by the wall. it is next to the tv.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_08_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    this is a black file cabinet. it is in behind the backpack.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-            <!-- item -->
-            <div class="item item-video1">
-              <div class="carousel-item-div">
-                <video poster="" id="video1" autoplay muted loop height="100%" width="70%">
-                  <!-- Your video file here -->
-                  <source src="static/videos/video_09_h264.mp4" type="video/mp4">
-                </video>
-                <div class="video-title">
-                  <div style="vertical-align: middle; display: table-cell;">
-                    there is a window. it is to the left of the desk and shelves.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- end of item -->
-          </div>
-        </div>
+      <div class="container is-max-desktop has-text-centered">
+        <video poster="" id="video1" autoplay muted loop playsinline
+          style="max-width: 80%; width: 80%; border-radius: 16px;">
+          <!-- Your video file here -->
+          <source src="static/videos/web_FBG.mp4" type="video/mp4">
+        </video>
       </div>
+    </div>
   </section>
   <!-- End video carousel -->
 
@@ -383,20 +171,19 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              3D visual grounding (3DVG) aims to locate objects in a 3D scene with natural language descriptions.
-              Supervised methods have achieved decent accuracy, but have a closed vocabulary and limited language
-              understanding ability. Zero-shot methods utilize large language models (LLMs) to handle natural language
-              descriptions, where the LLM either produces grounding results directly or generates programs that compute
-              results (symbolically). In this work, we propose a zero-shot method that reformulates the 3DVG task as a
-              Constraint Satisfaction Problem (CSP), where the variables and constraints represent objects and their
-              spatial relations, respectively. This allows a global symbolic reasoning of all relevant objects,
-              producing grounding results of both the target and anchor objects. Moreover, we demonstrate the
-              flexibility of our framework by handling negation- and counting-based queries with only minor extra coding
-              efforts. Our system, Constraint Satisfaction Visual Grounding (CSVG), has been extensively evaluated on
-              the public datasets ScanRefer and Nr3D datasets using only open-source LLMs. Results show the
-              effectiveness of CSVG and superior grounding accuracy over current state-of-the-art zero-shot 3DVG methods
-              with improvements of +7.0% (Acc@0.5 score) and +11.2% on the ScanRefer and Nr3D datasets,
-              respectively.
+              We present a novel modularized end-to-end framework for legged reactive navigation in complex dynamic
+              environments using a single light detection and ranging (LiDAR) sensor. The system comprises four
+              simulation-trained modules: three reinforcement-learning (RL) policies for locomotion, safety shielding,
+              and navigation, and a transformer-based exteroceptive estimator that processes raw point-cloud inputs.
+              This modular decomposition of complex legged motor-control tasks enables lightweight neural networks with
+              simple architectures, trained using standard RL practices with targeted reward shaping and curriculum
+              design, without reliance on heuristics or sophisticated policy-switching mechanisms. We conduct
+              comprehensive ablations to validate our design choices and demonstrate improved robustness compared to
+              existing approaches in challenging navigation tasks. The resulting reactive safe navigation (REASAN)
+              system achieves fully onboard and real-time reactive navigation across both single- and multi-robot
+              settings in complex environments. We release our training and deployment code
+              <a href="https://anonymous.4open.science/r/BEC1/" target="_blank"
+                style="color: #3273dc; font-weight: 600; text-decoration: underline;">here</a>.
             </p>
           </div>
         </div>
