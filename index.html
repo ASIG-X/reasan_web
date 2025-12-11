@@ -84,7 +84,7 @@
             <i class="fab fa-github"></i>
             <span>Code</span>
           </a>
-          <a href="" target="_blank" class="btn btn-secondary">
+          <a href="https://arxiv.org/abs/2512.09537" target="_blank" class="btn btn-secondary">
             <i class="ai ai-arxiv"></i>
             <span>arXiv</span>
           </a>
@@ -119,8 +119,7 @@
             ablations to validate our design choices and demonstrate improved robustness compared to existing approaches
             in challenging navigation tasks. The resulting reactive safe navigation (REASAN) system achieves fully
             onboard and real-time reactive navigation across both single- and multi-robot settings in complex
-            environments. We release our training and deployment code at <a
-              href="https://anonymous.4open.science/r/BEC1/" target="_blank" class="inline-link">here</a>.
+            environments.
           </p>
         </div>
       </div>
@@ -138,21 +137,41 @@
       </div>
     </section>
 
-    <!-- Videos Section -->
+ <!-- Videos Section -->
     <section class="content-section" id="videos">
       <div class="container-wide">
-        <h2 class="section-title">Experiments</h2>
+        <h2 class="section-title">Multi-robot tests</h2>
 
         <div class="video-grid">
 
           <div class="video-card">
             <div class="video-wrapper video-wrapper-yt">
-              <iframe src="https://www.youtube.com/embed/ivkr86J3R7g" title="REASAN Demo" frameborder="0"
+              <iframe src="https://www.youtube.com/embed/vlmuTZDyUOY" title="REASAN Full Demo" frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen></iframe>
             </div>
-            <h3 class="video-label">Paper Video</h3>
+            <h3 class="video-label">Multi-robot reactive navigation in dynamic environments</h3>
           </div>
+
+          <div class="video-card">
+            <div class="video-wrapper video-wrapper-yt">
+              <iframe src="https://www.youtube.com/embed/B-lpznPngoc" title="REASAN Demo 3" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+            <h3 class="video-label">Multi-robot reactive navigation</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Videos Section -->
+    <section class="content-section" id="videos">
+      <div class="container-wide">
+        <h2 class="section-title">More Experiments</h2>
+
+        <div class="video-grid">
 
           <div class="video-card">
             <div class="video-wrapper">
@@ -170,6 +189,15 @@
               </video>
             </div>
             <h3 class="video-label">Dynamic Obstacles</h3>
+          </div>
+          
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video autoplay muted loop playsinline>
+                <source src="static/videos/web_ball.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="video-label">Ball Avoidance</h3>
           </div>
 
           <div class="video-card">
@@ -189,34 +217,22 @@
             </div>
             <h3 class="video-label">Dead-End Navigation</h3>
           </div>
-
-          <div class="video-card">
-            <div class="video-wrapper">
-              <video autoplay muted loop playsinline>
-                <source src="static/videos/web_ball.mp4" type="video/mp4">
-              </video>
-            </div>
-            <h3 class="video-label">Ball Avoidance</h3>
-          </div>
-
-          <div class="video-card">
-            <div class="video-wrapper video-wrapper-yt">
-              <iframe src="https://www.youtube.com/embed/vlmuTZDyUOY" title="REASAN Full Demo" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-            </div>
-            <h3 class="video-label">Two Robots: Hall</h3>
-          </div>
-
-          <div class="video-card">
-            <div class="video-wrapper video-wrapper-yt">
-              <iframe src="https://www.youtube.com/embed/B-lpznPngoc" title="REASAN Demo 3" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-            </div>
-            <h3 class="video-label">Two Robots: Lab</h3>
-          </div>
         </div>
+      </div>
+    </section>
+
+        <!-- YouTube Section -->
+    <section class="content-section alt-bg" id="pipeline">
+
+      <div class="container">
+        <h2 class="section-title"></h2>
+            <div class="video-card">
+            <div class="video-wrapper video-wrapper-yt">
+              <iframe src="https://www.youtube.com/embed/ivkr86J3R7g" title="REASAN Demo" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+          </div>
       </div>
     </section>
 
@@ -225,14 +241,11 @@
       <div class="container">
         <h2 class="section-title">Citation</h2>
         <div class="citation-block">
-          <pre><code>@misc{yuan2024reasan,
-    title={REASAN: Learning Reactive Safe Navigation for Legged Robots}, 
-    author={Qihao Yuan, Ziyu Cao, Ming Cao, Kailai Li},
-    year={2025},
-    eprint={},
-    archivePrefix={arXiv},
-    primaryClass={cs.RO},
-    url={}, 
+          <pre><code>@article{yuan2024reasan,
+  title={REASAN: Learning Reactive Safe Navigation for Legged Robots}, 
+  author={Yuan, Qihao and Cao, Ziyu and Cao, Ming and Li, Kailai},
+  journal={arXiv preprint arXiv:2512.09537},
+  year={2025}
 }</code></pre>
           <button class="copy-btn" onclick="copyBibtex()">
             <i class="fas fa-copy"></i> Copy
