@@ -346,129 +346,244 @@
 
                 <div class="page-header">
                     <h1>CAD Models</h1>
-                    <p>3D printable components for Go2 robot back mount assembly</p>
+                    <p>3D printable components for Go2 robot mount assemblies</p>
                 </div>
 
-                <!-- Assembly Model -->
-                <div class="assembly-section">
-                    <h2 class="section-title" style="text-align: center;">Full Assembly</h2>
-                    <div class="model-viewer-container" id="assembly-container"
-                        data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Go2_Back_Assembly.stl"
-                        data-manual-load="true">
-                        <div class="click-to-load" id="assembly-click-to-load">
-                            <i class="fas fa-cube"></i>
-                            <button class="load-btn">
-                                <i class="fas fa-play"></i>
-                                Load 3D Model
-                            </button>
-                            <span class="file-size-hint">Large file (~46 MB)</span>
-                        </div>
-                        <div class="loading-spinner" id="loading-assembly" style="display: none;">
-                            <div class="loading-content">
-                                <i class="fas fa-spinner fa-spin"></i>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" id="progress-assembly"></div>
-                                </div>
-                                <span class="loading-text">Loading model...</span>
-                            </div>
-                        </div>
-                        <div class="model-controls-hint" style="display: none;">
-                            <i class="fas fa-mouse"></i> Drag to rotate · Scroll to zoom
-                        </div>
-                        <canvas id="assembly-viewer" class="model-viewer"></canvas>
-                        <div class="model-label">Go2 Back Assembly</div>
-                    </div>
-                </div>
+                <!-- ==================== BACK MOUNT SECTION ==================== -->
+                <div class="mount-section">
+                    <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fas fa-microchip" style="margin-right: 0.5rem; color: var(--color-primary);"></i>
+                        Back Mount (Jetson Orin)
+                    </h2>
 
-                <!-- Individual Components -->
-                <h2 class="section-title" style="text-align: center;">Individual Components</h2>
-                <div class="components-grid">
-
-                    <!-- Back Mount -->
-                    <div class="component-card">
-                        <div class="model-viewer-container"
-                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stl">
-                            <div class="model-placeholder">
+                    <!-- Back Assembly Model -->
+                    <div class="assembly-section">
+                        <h3 class="subsection-title" style="text-align: center;">Full Assembly</h3>
+                        <div class="model-viewer-container" id="back-assembly-container"
+                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Go2_Back_Assembly.stl"
+                            data-manual-load="true">
+                            <div class="click-to-load" id="back-assembly-click-to-load">
                                 <i class="fas fa-cube"></i>
+                                <button class="load-btn">
+                                    <i class="fas fa-play"></i>
+                                    Load 3D Model
+                                </button>
+                                <span class="file-size-hint">Large file (~46 MB)</span>
                             </div>
-                            <div class="loading-spinner" id="loading-mount">
+                            <div class="loading-spinner" id="loading-back-assembly" style="display: none;">
                                 <div class="loading-content">
                                     <i class="fas fa-spinner fa-spin"></i>
                                     <div class="progress-bar">
-                                        <div class="progress-fill" id="progress-mount"></div>
+                                        <div class="progress-fill" id="progress-back-assembly"></div>
                                     </div>
-                                    <span class="loading-text">Loading...</span>
+                                    <span class="loading-text">Loading model...</span>
                                 </div>
                             </div>
-                            <canvas id="mount-viewer" class="model-viewer model-viewer-small"></canvas>
-                        </div>
-                        <div class="component-info">
-                            <h3 class="component-name">Back Mount</h3>
-                            <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stp" download
-                                class="download-btn">
-                                <i class="fas fa-download"></i>
-                                Download STEP
-                            </a>
+                            <div class="model-controls-hint" style="display: none;">
+                                <i class="fas fa-mouse"></i> Drag to rotate · Scroll to zoom
+                            </div>
+                            <canvas id="back-assembly-viewer" class="model-viewer"></canvas>
+                            <div class="model-label">Go2 Back Assembly</div>
                         </div>
                     </div>
 
-                    <!-- Jetson Adapter -->
-                    <div class="component-card">
-                        <div class="model-viewer-container"
-                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.stl">
-                            <div class="model-placeholder">
-                                <i class="fas fa-cube"></i>
-                            </div>
-                            <div class="loading-spinner" id="loading-adapter">
-                                <div class="loading-content">
-                                    <i class="fas fa-spinner fa-spin"></i>
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" id="progress-adapter"></div>
-                                    </div>
-                                    <span class="loading-text">Loading...</span>
-                                </div>
-                            </div>
-                            <canvas id="adapter-viewer" class="model-viewer model-viewer-small"></canvas>
-                        </div>
-                        <div class="component-info">
-                            <h3 class="component-name">Jetson Adapter</h3>
-                            <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.step" download
-                                class="download-btn">
-                                <i class="fas fa-download"></i>
-                                Download STEP
-                            </a>
-                        </div>
-                    </div>
+                    <!-- Back Individual Components -->
+                    <h3 class="subsection-title" style="text-align: center;">Individual Components</h3>
+                    <div class="components-grid">
 
-                    <!-- Jetson Cage -->
-                    <div class="component-card">
-                        <div class="model-viewer-container"
-                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.stl">
-                            <div class="model-placeholder">
-                                <i class="fas fa-cube"></i>
-                            </div>
-                            <div class="loading-spinner" id="loading-cage">
-                                <div class="loading-content">
-                                    <i class="fas fa-spinner fa-spin"></i>
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" id="progress-cage"></div>
-                                    </div>
-                                    <span class="loading-text">Loading...</span>
+                        <!-- Back Mount -->
+                        <div class="component-card">
+                            <div class="model-viewer-container"
+                                data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stl">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
                                 </div>
+                                <div class="loading-spinner" id="loading-back-mount">
+                                    <div class="loading-content">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-back-mount"></div>
+                                        </div>
+                                        <span class="loading-text">Loading...</span>
+                                    </div>
+                                </div>
+                                <canvas id="back-mount-viewer" class="model-viewer model-viewer-small"></canvas>
                             </div>
-                            <canvas id="cage-viewer" class="model-viewer model-viewer-small"></canvas>
+                            <div class="component-info">
+                                <h3 class="component-name">Back Mount</h3>
+                                <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stp" download
+                                    class="download-btn">
+                                    <i class="fas fa-download"></i>
+                                    Download STEP
+                                </a>
+                            </div>
                         </div>
-                        <div class="component-info">
-                            <h3 class="component-name">Jetson Cage</h3>
-                            <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.step" download
-                                class="download-btn">
-                                <i class="fas fa-download"></i>
-                                Download STEP
-                            </a>
-                        </div>
-                    </div>
 
+                        <!-- Jetson Adapter -->
+                        <div class="component-card">
+                            <div class="model-viewer-container"
+                                data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.stl">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <div class="loading-spinner" id="loading-jetson-adapter">
+                                    <div class="loading-content">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-jetson-adapter"></div>
+                                        </div>
+                                        <span class="loading-text">Loading...</span>
+                                    </div>
+                                </div>
+                                <canvas id="jetson-adapter-viewer" class="model-viewer model-viewer-small"></canvas>
+                            </div>
+                            <div class="component-info">
+                                <h3 class="component-name">Jetson Adapter</h3>
+                                <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.step" download
+                                    class="download-btn">
+                                    <i class="fas fa-download"></i>
+                                    Download STEP
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Jetson Cage -->
+                        <div class="component-card">
+                            <div class="model-viewer-container"
+                                data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.stl">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <div class="loading-spinner" id="loading-jetson-cage">
+                                    <div class="loading-content">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-jetson-cage"></div>
+                                        </div>
+                                        <span class="loading-text">Loading...</span>
+                                    </div>
+                                </div>
+                                <canvas id="jetson-cage-viewer" class="model-viewer model-viewer-small"></canvas>
+                            </div>
+                            <div class="component-info">
+                                <h3 class="component-name">Jetson Cage</h3>
+                                <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.step" download
+                                    class="download-btn">
+                                    <i class="fas fa-download"></i>
+                                    Download STEP
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
+
+                <!-- Section Divider -->
+                <hr style="margin: 4rem 0; border: none; border-top: 2px solid var(--color-border);">
+
+                <!-- ==================== HEAD MOUNT SECTION ==================== -->
+                <div class="mount-section">
+                    <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fas fa-broadcast-tower"
+                            style="margin-right: 0.5rem; color: var(--color-primary);"></i>
+                        Head Mount (Mid-360 LiDAR)
+                    </h2>
+
+                    <!-- Head Assembly Model -->
+                    <div class="assembly-section">
+                        <h3 class="subsection-title" style="text-align: center;">Full Assembly</h3>
+                        <div class="model-viewer-container" id="head-assembly-container"
+                            data-model="static/REASAN_CAD/REASAN_Go2_Head/REASAN_Go2_Head_Assembly.stl"
+                            data-manual-load="true">
+                            <div class="click-to-load" id="head-assembly-click-to-load">
+                                <i class="fas fa-cube"></i>
+                                <button class="load-btn">
+                                    <i class="fas fa-play"></i>
+                                    Load 3D Model
+                                </button>
+                                <span class="file-size-hint">Large file (~8.5 MB)</span>
+                            </div>
+                            <div class="loading-spinner" id="loading-head-assembly" style="display: none;">
+                                <div class="loading-content">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progress-head-assembly"></div>
+                                    </div>
+                                    <span class="loading-text">Loading model...</span>
+                                </div>
+                            </div>
+                            <div class="model-controls-hint" style="display: none;">
+                                <i class="fas fa-mouse"></i> Drag to rotate · Scroll to zoom
+                            </div>
+                            <canvas id="head-assembly-viewer" class="model-viewer"></canvas>
+                            <div class="model-label">Go2 Head Assembly</div>
+                        </div>
+                    </div>
+
+                    <!-- Head Individual Components -->
+                    <h3 class="subsection-title" style="text-align: center;">Individual Components</h3>
+                    <div class="components-grid"
+                        style="grid-template-columns: repeat(2, 1fr); max-width: 800px; margin: 0 auto;">
+
+                        <!-- Head Mount -->
+                        <div class="component-card">
+                            <div class="model-viewer-container"
+                                data-model="static/REASAN_CAD/REASAN_Go2_Head/REASAN_Head_Mount.stl">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <div class="loading-spinner" id="loading-head-mount">
+                                    <div class="loading-content">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-head-mount"></div>
+                                        </div>
+                                        <span class="loading-text">Loading...</span>
+                                    </div>
+                                </div>
+                                <canvas id="head-mount-viewer" class="model-viewer model-viewer-small"></canvas>
+                            </div>
+                            <div class="component-info">
+                                <h3 class="component-name">Head Mount</h3>
+                                <a href="static/REASAN_CAD/REASAN_Go2_Head/REASAN_Head_Mount.step" download
+                                    class="download-btn">
+                                    <i class="fas fa-download"></i>
+                                    Download STEP
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Mid360 Cage -->
+                        <div class="component-card">
+                            <div class="model-viewer-container"
+                                data-model="static/REASAN_CAD/REASAN_Go2_Head/REASAN_Mid360_Cage.stl">
+                                <div class="model-placeholder">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <div class="loading-spinner" id="loading-mid360-cage">
+                                    <div class="loading-content">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-mid360-cage"></div>
+                                        </div>
+                                        <span class="loading-text">Loading...</span>
+                                    </div>
+                                </div>
+                                <canvas id="mid360-cage-viewer" class="model-viewer model-viewer-small"></canvas>
+                            </div>
+                            <div class="component-info">
+                                <h3 class="component-name">Mid-360 Cage</h3>
+                                <a href="static/REASAN_CAD/REASAN_Go2_Head/REASAN_Mid360_Cage.step" download
+                                    class="download-btn">
+                                    <i class="fas fa-download"></i>
+                                    Download STEP
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -674,10 +789,15 @@
 
         // Queue for sequential model loading
         const modelQueue = [
-            { canvasId: 'assembly-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Go2_Back_Assembly.stl', loadingId: 'loading-assembly', progressId: 'progress-assembly' },
-            { canvasId: 'mount-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stl', loadingId: 'loading-mount', progressId: 'progress-mount' },
-            { canvasId: 'adapter-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.stl', loadingId: 'loading-adapter', progressId: 'progress-adapter' },
-            { canvasId: 'cage-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.stl', loadingId: 'loading-cage', progressId: 'progress-cage' }
+            // Back Mount models
+            { canvasId: 'back-assembly-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Go2_Back_Assembly.stl', loadingId: 'loading-back-assembly', progressId: 'progress-back-assembly' },
+            { canvasId: 'back-mount-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stl', loadingId: 'loading-back-mount', progressId: 'progress-back-mount' },
+            { canvasId: 'jetson-adapter-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.stl', loadingId: 'loading-jetson-adapter', progressId: 'progress-jetson-adapter' },
+            { canvasId: 'jetson-cage-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.stl', loadingId: 'loading-jetson-cage', progressId: 'progress-jetson-cage' },
+            // Head Mount models
+            { canvasId: 'head-assembly-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Head/REASAN_Go2_Head_Assembly.stl', loadingId: 'loading-head-assembly', progressId: 'progress-head-assembly' },
+            { canvasId: 'head-mount-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Head/REASAN_Head_Mount.stl', loadingId: 'loading-head-mount', progressId: 'progress-head-mount' },
+            { canvasId: 'mid360-cage-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Head/REASAN_Mid360_Cage.stl', loadingId: 'loading-mid360-cage', progressId: 'progress-mid360-cage' }
         ];
 
         // Intersection Observer for lazy loading
