@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="REASAN - CAD Models" />
+    <meta property="og:description" content="REASAN: 3D CAD Models for Go2 Robot Back Mount Assembly" />
+    <meta property="og:url" content="" />
+
+    <title>REASAN - CAD Models</title>
+    <link rel="icon" type="image/x-icon" href="static/images/graduation-cap.png">
+
+    <!-- Modern fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="static/css/index.css">
+
+    <style>
+        /* CAD Models Page Specific Styles */
+        .model-viewer-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .model-viewer {
+            width: 100%;
+            height: 500px;
+            display: block;
+        }
+
+        .model-viewer-small {
+            height: 350px;
+        }
+
+        .assembly-section {
+            margin-bottom: 3rem;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .component-card {
+            background: var(--color-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .component-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .component-info {
+            padding: 1rem 1.25rem;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .component-name {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin: 0 0 0.75rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 6px;
+            background: var(--color-primary);
+            color: #fff;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .download-btn:hover {
+            background: var(--color-primary-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .download-btn i {
+            font-size: 0.9rem;
+        }
+
+        .model-label {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        .model-controls-hint {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .model-controls-hint i {
+            margin-right: 0.25rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            transition: color var(--transition-fast);
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin: 0 0 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .loading-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .loading-text {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-bar {
+            width: 120px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        .model-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .model-placeholder i {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .click-to-load {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            cursor: pointer;
+            transition: background 0.3s ease;
+            z-index: 5;
+        }
+
+        .click-to-load:hover {
+            background: linear-gradient(135deg, #1f1f3a 0%, #1a2847 100%);
+        }
+
+        .click-to-load:hover .load-btn {
+            background: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .click-to-load i.fa-cube {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        .load-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .load-btn i {
+            font-size: 1rem;
+        }
+
+        .file-size-hint {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media only screen and (max-width: 900px) {
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .model-viewer {
+                height: 400px;
+            }
+
+            .model-viewer-small {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <ul>
+                    <!-- ASIG Lab logo as first item -->
+                    <li>
+                        <a href="https://asig-x.github.io/" class="sidebar-logo external-link">
+                            <img src="static/images/asig_logo.png" alt="ASIG Lab">
+                            <span>ASIG Lab</span>
+                        </a>
+                    </li>
+
+                    <!-- Content navigation -->
+                    <li><a href="index.html#home" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a>
+                    </li>
+                    <li><a href="index.html#abstract" class="sidebar-link"><i
+                                class="fas fa-file-alt"></i><span>Abstract</span></a></li>
+                    <li><a href="index.html#pipeline" class="sidebar-link"><i
+                                class="fas fa-project-diagram"></i><span>System Pipeline</span></a></li>
+                    <li><a href="index.html#videos" class="sidebar-link"><i
+                                class="fas fa-video"></i><span>Experiments</span></a></li>
+                    <li><a href="index.html#citation" class="sidebar-link"><i
+                                class="fas fa-quote-right"></i><span>Citation</span></a></li>
+                    <li><a href="cad-models.html" class="sidebar-link active"><i class="fas fa-cube"></i><span>CAD
+                                Models</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container-wide">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Main Page
+                </a>
+
+                <div class="page-header">
+                    <h1>CAD Models</h1>
+                    <p>3D printable components for Go2 robot back mount assembly</p>
+                </div>
+
+                <!-- Assembly Model -->
+                <div class="assembly-section">
+                    <h2 class="section-title" style="text-align: center;">Full Assembly</h2>
+                    <div class="model-viewer-container" id="assembly-container"
+                        data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Go2_Back_Assembly.stl"
+                        data-manual-load="true">
+                        <div class="click-to-load" id="assembly-click-to-load">
+                            <i class="fas fa-cube"></i>
+                            <button class="load-btn">
+                                <i class="fas fa-play"></i>
+                                Load 3D Model
+                            </button>
+                            <span class="file-size-hint">Large file (~46 MB)</span>
+                        </div>
+                        <div class="loading-spinner" id="loading-assembly" style="display: none;">
+                            <div class="loading-content">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-assembly"></div>
+                                </div>
+                                <span class="loading-text">Loading model...</span>
+                            </div>
+                        </div>
+                        <div class="model-controls-hint" style="display: none;">
+                            <i class="fas fa-mouse"></i> Drag to rotate · Scroll to zoom
+                        </div>
+                        <canvas id="assembly-viewer" class="model-viewer"></canvas>
+                        <div class="model-label">Go2 Back Assembly</div>
+                    </div>
+                </div>
+
+                <!-- Individual Components -->
+                <h2 class="section-title" style="text-align: center;">Individual Components</h2>
+                <div class="components-grid">
+
+                    <!-- Back Mount -->
+                    <div class="component-card">
+                        <div class="model-viewer-container"
+                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stl">
+                            <div class="model-placeholder">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="loading-spinner" id="loading-mount">
+                                <div class="loading-content">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progress-mount"></div>
+                                    </div>
+                                    <span class="loading-text">Loading...</span>
+                                </div>
+                            </div>
+                            <canvas id="mount-viewer" class="model-viewer model-viewer-small"></canvas>
+                        </div>
+                        <div class="component-info">
+                            <h3 class="component-name">Back Mount</h3>
+                            <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stp" download
+                                class="download-btn">
+                                <i class="fas fa-download"></i>
+                                Download STEP
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Jetson Adapter -->
+                    <div class="component-card">
+                        <div class="model-viewer-container"
+                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.stl">
+                            <div class="model-placeholder">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="loading-spinner" id="loading-adapter">
+                                <div class="loading-content">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progress-adapter"></div>
+                                    </div>
+                                    <span class="loading-text">Loading...</span>
+                                </div>
+                            </div>
+                            <canvas id="adapter-viewer" class="model-viewer model-viewer-small"></canvas>
+                        </div>
+                        <div class="component-info">
+                            <h3 class="component-name">Jetson Adapter</h3>
+                            <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.step" download
+                                class="download-btn">
+                                <i class="fas fa-download"></i>
+                                Download STEP
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Jetson Cage -->
+                    <div class="component-card">
+                        <div class="model-viewer-container"
+                            data-model="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.stl">
+                            <div class="model-placeholder">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="loading-spinner" id="loading-cage">
+                                <div class="loading-content">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progress-cage"></div>
+                                    </div>
+                                    <span class="loading-text">Loading...</span>
+                                </div>
+                            </div>
+                            <canvas id="cage-viewer" class="model-viewer model-viewer-small"></canvas>
+                        </div>
+                        <div class="component-info">
+                            <h3 class="component-name">Jetson Cage</h3>
+                            <a href="static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.step" download
+                                class="download-btn">
+                                <i class="fas fa-download"></i>
+                                Download STEP
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <p>© 2024 REASAN Project. Built with ❤️ by the ASIG Lab.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Lazy load Three.js library
+        let threeLoaded = false;
+        const viewersToInit = [];
+
+        function loadThreeJS() {
+            return new Promise((resolve) => {
+                if (threeLoaded) {
+                    resolve();
+                    return;
+                }
+
+                const scripts = [
+                    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+                    'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
+                    'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js'
+                ];
+
+                let loaded = 0;
+                scripts.forEach((src, index) => {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = () => {
+                        loaded++;
+                        if (loaded === scripts.length) {
+                            threeLoaded = true;
+                            resolve();
+                        }
+                    };
+                    // Load sequentially to ensure dependencies
+                    if (index === 0) {
+                        document.head.appendChild(script);
+                    } else {
+                        const checkPrevious = setInterval(() => {
+                            if (loaded >= index) {
+                                clearInterval(checkPrevious);
+                                document.head.appendChild(script);
+                            }
+                        }, 10);
+                    }
+                });
+            });
+        }
+
+        // 3D Model Viewer Setup with progress tracking
+        function createModelViewer(canvasId, stlPath, loadingId, progressId) {
+            const canvas = document.getElementById(canvasId);
+            const loadingEl = document.getElementById(loadingId);
+            const progressEl = document.getElementById(progressId);
+            const container = canvas.closest('.model-viewer-container');
+            const placeholder = container.querySelector('.model-placeholder');
+            const controlsHint = container.querySelector('.model-controls-hint');
+
+            // Scene setup
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a2e);
+
+            // Camera setup
+            const camera = new THREE.PerspectiveCamera(
+                45,
+                canvas.clientWidth / canvas.clientHeight,
+                0.1,
+                2000
+            );
+            camera.position.set(100, 100, 100);
+
+            // Renderer setup
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                antialias: true
+            });
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Orbit controls for mouse interaction
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.enableZoom = true;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 1.0;
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const directionalLight1 = new THREE.DirectionalLight(0xffffff, 0.9);
+            directionalLight1.position.set(1, 1, 1);
+            scene.add(directionalLight1);
+
+            const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
+            directionalLight2.position.set(-1, 0.5, -1);
+            scene.add(directionalLight2);
+
+            const directionalLight3 = new THREE.DirectionalLight(0xffffff, 0.3);
+            directionalLight3.position.set(0, -1, 0);
+            scene.add(directionalLight3);
+
+            // Load STL model with progress
+            const loader = new THREE.STLLoader();
+            loader.load(
+                stlPath,
+                function (geometry) {
+                    // Check if STL has vertex colors
+                    let material;
+                    if (geometry.hasColors) {
+                        material = new THREE.MeshPhongMaterial({
+                            opacity: geometry.alpha,
+                            vertexColors: true,
+                            specular: 0x111111,
+                            shininess: 80
+                        });
+                    } else {
+                        material = new THREE.MeshStandardMaterial({
+                            color: 0x7a8fa6,
+                            metalness: 0.3,
+                            roughness: 0.4
+                        });
+                    }
+
+                    geometry.computeVertexNormals();
+                    const mesh = new THREE.Mesh(geometry, material);
+
+                    // Center the geometry
+                    geometry.computeBoundingBox();
+                    const center = new THREE.Vector3();
+                    geometry.boundingBox.getCenter(center);
+                    geometry.translate(-center.x, -center.y, -center.z);
+
+                    // Scale to fit view
+                    const size = new THREE.Vector3();
+                    geometry.boundingBox.getSize(size);
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    const scale = 100 / maxDim;
+                    mesh.scale.set(scale, scale, scale);
+
+                    scene.add(mesh);
+                    camera.position.set(120, 80, 120);
+                    controls.update();
+
+                    // Hide loading, show controls hint
+                    if (loadingEl) loadingEl.style.display = 'none';
+                    if (placeholder) placeholder.style.display = 'none';
+                    if (controlsHint) controlsHint.style.display = 'block';
+                },
+                function (xhr) {
+                    // Progress callback
+                    if (progressEl && xhr.lengthComputable) {
+                        const percent = (xhr.loaded / xhr.total) * 100;
+                        progressEl.style.width = percent + '%';
+                    }
+                },
+                function (error) {
+                    console.error('Error loading STL:', error);
+                    if (loadingEl) {
+                        loadingEl.innerHTML = '<div class="loading-content"><i class="fas fa-exclamation-triangle"></i><span class="loading-text">Failed to load</span></div>';
+                    }
+                }
+            );
+
+            // Animation loop
+            let animating = false;
+            function animate() {
+                if (!animating) return;
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+
+            // Start animation when visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animating = true;
+                        animate();
+                    } else {
+                        animating = false;
+                    }
+                });
+            }, { threshold: 0.1 });
+            observer.observe(canvas);
+
+            // Handle resize
+            const resizeObserver = new ResizeObserver(() => {
+                camera.aspect = canvas.clientWidth / canvas.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            });
+            resizeObserver.observe(container);
+        }
+
+        // Queue for sequential model loading
+        const modelQueue = [
+            { canvasId: 'assembly-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Go2_Back_Assembly.stl', loadingId: 'loading-assembly', progressId: 'progress-assembly' },
+            { canvasId: 'mount-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Back_Mount.stl', loadingId: 'loading-mount', progressId: 'progress-mount' },
+            { canvasId: 'adapter-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Adapter.stl', loadingId: 'loading-adapter', progressId: 'progress-adapter' },
+            { canvasId: 'cage-viewer', stlPath: 'static/REASAN_CAD/REASAN_Go2_Back/REASAN_Jetson_Cage.stl', loadingId: 'loading-cage', progressId: 'progress-cage' }
+        ];
+
+        // Intersection Observer for lazy loading
+        function initLazyLoading() {
+            const containers = document.querySelectorAll('.model-viewer-container[data-model]');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const container = entry.target;
+
+                        // Skip manual-load containers (large files)
+                        if (container.dataset.manualLoad === 'true') {
+                            observer.unobserve(container);
+                            return;
+                        }
+
+                        const canvas = container.querySelector('canvas');
+                        const canvasId = canvas.id;
+                        const model = modelQueue.find(m => m.canvasId === canvasId);
+
+                        if (model && !container.dataset.loaded) {
+                            container.dataset.loaded = 'true';
+                            // Small delay to ensure page is painted first
+                            setTimeout(() => {
+                                loadThreeJS().then(() => {
+                                    createModelViewer(model.canvasId, model.stlPath, model.loadingId, model.progressId);
+                                });
+                            }, 100);
+                        }
+                        observer.unobserve(container);
+                    }
+                });
+            }, {
+                rootMargin: '100px',
+                threshold: 0.1
+            });
+
+            containers.forEach(container => observer.observe(container));
+        }
+
+        // Handle click-to-load for large models
+        function initClickToLoad() {
+            const clickToLoadElements = document.querySelectorAll('.click-to-load');
+
+            clickToLoadElements.forEach(el => {
+                el.addEventListener('click', function () {
+                    const container = this.closest('.model-viewer-container');
+                    const canvas = container.querySelector('canvas');
+                    const canvasId = canvas.id;
+                    const model = modelQueue.find(m => m.canvasId === canvasId);
+
+                    if (model && !container.dataset.loaded) {
+                        container.dataset.loaded = 'true';
+
+                        // Hide click-to-load, show loading spinner
+                        this.style.display = 'none';
+                        const loadingEl = document.getElementById(model.loadingId);
+                        if (loadingEl) loadingEl.style.display = 'flex';
+
+                        loadThreeJS().then(() => {
+                            createModelViewer(model.canvasId, model.stlPath, model.loadingId, model.progressId);
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize when DOM is ready - use requestIdleCallback for non-blocking
+        document.addEventListener('DOMContentLoaded', function () {
+            // Let the page render first
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(() => {
+                    initClickToLoad();
+                    initLazyLoading();
+                });
+            } else {
+                setTimeout(() => {
+                    initClickToLoad();
+                    initLazyLoading();
+                }, 50);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
