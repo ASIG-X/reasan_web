@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="REASAN - Supplementary Material" />
+    <meta property="og:description" content="REASAN: Supplementary material for the paper" />
+    <meta property="og:url" content="" />
+
+    <title>REASAN - Supplementary Material</title>
+    <link rel="icon" type="image/x-icon" href="static/images/asig_logo.png">
+
+    <!-- Modern fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="static/css/index.css">
+
+    <script src="static/js/index.js" defer></script>
+
+    <!-- Math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+        integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+        integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
+        crossorigin="anonymous"></script>
+
+    <style>
+        /* Supplementary Page Specific Styles */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            transition: color var(--transition-fast);
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .page-header {
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin: 0 0 0.75rem;
+        }
+
+        .page-header p {
+            font-family: var(--font-sans);
+            font-size: 1.15rem;
+            color: var(--color-text-light);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Links to the sections of this page */
+        .supp-toc {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.75rem;
+        }
+
+        .supp-toc a {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.35rem 0.85rem;
+            color: var(--color-text);
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            transition: all var(--transition-fast);
+        }
+
+        .supp-toc a:hover {
+            background: var(--color-bg-alt);
+            border-color: var(--color-text-muted);
+        }
+
+        /* Text */
+        .supp-text {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            line-height: 1.65;
+            color: var(--color-text);
+        }
+
+        .supp-text p {
+            margin: 0 0 1rem;
+        }
+
+        .supp-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .supp-note {
+            font-size: 1rem;
+            color: var(--color-text-light);
+        }
+
+        .supp-list {
+            margin: 0 0 1rem;
+            padding-left: 1.4rem;
+        }
+
+        .supp-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        .supp-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 2.25rem 0 0.75rem;
+        }
+
+        .notation {
+            font-size: 1rem;
+        }
+
+        .notation h4 {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        .env {
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+        }
+
+        .katex {
+            font-size: 1.08em;
+        }
+
+        /* Tables */
+        .table-caption {
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--color-text-light);
+            margin: 1.5rem 0 0.6rem;
+        }
+
+        .table-caption strong {
+            color: var(--color-text);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: 2px solid var(--color-text);
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            line-height: 1.45;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.45rem 0.8rem;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .data-table thead th {
+            font-weight: 600;
+            white-space: nowrap;
+            border-top: 2px solid var(--color-text);
+            border-bottom: 1px solid var(--color-text);
+        }
+
+        .data-table tbody+tbody tr:first-child>* {
+            border-top: 1px solid var(--color-border);
+        }
+
+        .data-table .num {
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .data-table th.scene {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table tr.group th {
+            font-style: italic;
+            font-weight: 600;
+            background: var(--color-bg-alt);
+            border-top: 1px solid var(--color-text);
+        }
+
+        .alt-bg .data-table tr.group th {
+            background: #eef0f3;
+        }
+
+        .data-table tr.total td {
+            font-weight: 600;
+        }
+
+        .data-table td {
+            white-space: nowrap;
+        }
+
+        .data-table td.def {
+            white-space: normal;
+            min-width: 15rem;
+        }
+
+        /* Figures */
+        .supp-figure {
+            margin: 2rem 0 0;
+        }
+
+        .fig-grid {
+            display: grid;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .fig-grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .fig-grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .fig-grid.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .fig-grid.cols-332 {
+            grid-template-columns: 3fr 3fr 2fr;
+        }
+
+        .fig-grid.centered {
+            display: flex;
+            justify-content: center;
+        }
+
+        .fig-grid.centered .fig-item {
+            width: calc((100% - 1.2rem) / 3);
+        }
+
+        .fig-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .fig-label,
+        .fig-row-label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--color-text);
+            margin: 0.4rem 0 0;
+        }
+
+        .fig-row-label {
+            margin: 0 0 1rem;
+        }
+
+        .supp-figure figcaption {
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            color: var(--color-text-light);
+            margin-top: 0.75rem;
+        }
+
+        .supp-figure figcaption strong {
+            color: var(--color-text);
+        }
+
+        .container-wide+.container .table-caption {
+            margin-top: 2rem;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .supp-text {
+                font-size: 1rem;
+            }
+
+            .fig-grid.cols-2,
+            .fig-grid.cols-3,
+            .fig-grid.cols-332 {
+                grid-template-columns: 1fr;
+            }
+
+            .fig-grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .fig-grid.centered {
+                flex-direction: column;
+            }
+
+            .fig-grid.centered .fig-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <!-- Top Navigation -->
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <div class="nav-identity">
+                <a class="nav-lab" href="https://asig-x.github.io/" aria-label="ASIG Lab">
+                    <img src="static/images/asig_logo.png" alt="" width="36" height="36">
+                    <span>ASIG Lab</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a class="nav-brand" href="index.html#home">REASAN</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a class="nav-link" href="index.html#abstract">Abstract</a>
+                <a class="nav-link" href="index.html#pipeline">System Pipeline</a>
+                <a class="nav-link" href="index.html#videos">Experiments</a>
+                <a class="nav-link" href="index.html#citation">Citation</a>
+                <a class="nav-link" href="cad-models.html">CAD Models</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a class="nav-link is-active" href="supplementary.html" aria-current="page">Supplementary</a>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Open navigation"
+                aria-controls="mobile-navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile navigation drawer -->
+    <dialog class="nav-drawer" id="mobile-navigation" aria-labelledby="mobile-nav-title">
+        <div class="drawer-heading">
+            <a class="nav-brand" id="mobile-nav-title" href="index.html#home">REASAN</a>
+            <button class="nav-close" type="button" aria-label="Close navigation">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12M6 18 18 6"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a class="nav-link" href="index.html#abstract">Abstract</a>
+            <a class="nav-link" href="index.html#pipeline">System Pipeline</a>
+            <a class="nav-link" href="index.html#videos">Experiments</a>
+            <a class="nav-link" href="index.html#citation">Citation</a>
+            <a class="nav-link" href="cad-models.html">CAD Models</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a class="nav-link is-active" href="supplementary.html" aria-current="page">Supplementary</a>
+        </nav>
+        <a class="drawer-lab" href="https://asig-x.github.io/">ASIG Lab <span aria-hidden="true">↗</span></a>
+    </dialog>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Main Page
+                </a>
+
+                <div class="page-header">
+                    <h1>REASAN Supplementary Material</h1>
+                    <p>Training details, additional evaluations, and onboard profiling that complement the paper.</p>
+                </div>
+
+                <nav class="supp-toc" aria-label="On this page">
+                    <a href="#rewards">Reward Functions</a>
+                    <a href="#domain-randomization">Domain Randomization</a>
+                    <a href="#sensitivity">Reward-Weight Sensitivity</a>
+                    <a href="#shield-ablation">Safety-Shield Ablation</a>
+                    <a href="#behavioral-boundary">Behavioral Boundary</a>
+                    <a href="#navigation-generalization">Navigation Generalization</a>
+                    <a href="#lidar-aggregation">LiDAR Frame Aggregation</a>
+                    <a href="#parameter-counts">Parameter Counts</a>
+                    <a href="#profiling">Onboard Profiling</a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Reward Functions -->
+        <section class="content-section" id="rewards">
+            <div class="container">
+                <h2 class="section-title">Reward Functions</h2>
+                <div class="supp-text">
+                    <p>Table S1 summarizes the key reward terms used to train the locomotion, safety-shield, and navigation
+                        policies. The full definitions are available in the
+                        <a href="https://github.com/ASIG-X/REASAN" target="_blank">open-source code</a>.</p>
+                </div>
+                <p class="table-caption" id="table-s1"><strong>Table S1.</strong> Reward functions for the locomotion, safety-shield, and navigation policies.</p>
+                <div class="table-wrap">
+                    <table class="data-table rewards" aria-labelledby="table-s1">
+                        <thead>
+                            <tr><th>Reward term</th><th>Definition</th><th class="num">Weight</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="group"><th colspan="3" scope="colgroup">Locomotion</th></tr>
+                            <tr><td class="term">Linear Velocity Tracking</td><td class="def"><span class="math">$\exp\!\left(-4\,\Vert\underline{v}_{xy} - \underline{v}_{xy}^{\text{cmd}}\Vert^2\right)$</span></td><td class="num">2.0</td></tr>
+                            <tr><td class="term">Yaw Rate Tracking</td><td class="def"><span class="math">$\exp\!\left(-4\,(\omega_{z} - \omega_{z}^{\text{cmd}})^2\right)$</span></td><td class="num">1.0</td></tr>
+                            <tr><td class="term">Linear Velocity <span class="math">$z$</span></td><td class="def"><span class="math">$(v_{z})^2$</span></td><td class="num">−2.0</td></tr>
+                            <tr><td class="term">Angular Velocity <span class="math">$xy$</span></td><td class="def"><span class="math">$\Vert\underline{\omega}_{xy}\Vert^2$</span></td><td class="num">−0.05</td></tr>
+                            <tr><td class="term">Flat Orientation</td><td class="def"><span class="math">$\Vert\underline{g}_{xy}\Vert^2$</span></td><td class="num">−5.0</td></tr>
+                            <tr><td class="term">Joint Torques</td><td class="def"><span class="math">$\Vert\underline{\tau}\Vert^2$</span></td><td class="num"><span class="math">$-2\!\times\!10^{-4}$</span></td></tr>
+                            <tr><td class="term">Joint Power</td><td class="def"><span class="math">$\sum_i |\tau_i|\,|\dot{q}_i|$</span></td><td class="num"><span class="math">$-10^{-3}$</span></td></tr>
+                            <tr><td class="term">Action Rate</td><td class="def"><span class="math">$\Vert\underline{a}^{\text{loco}}_{t} - \underline{a}^{\text{loco}}_{t-1}\Vert^2$</span></td><td class="num">−0.01</td></tr>
+                            <tr><td class="term">Joint Position Limits</td><td class="def"><span class="math">$\sum_i \left(q_{\min,i} - q_i\right)_{+} + \left(q_i - q_{\max,i}\right)_{+}$</span></td><td class="num">−10.0</td></tr>
+                            <tr><td class="term">Joint Velocity Limits</td><td class="def"><span class="math">$\sum_i \left(\dot{q}_i - \dot{q}_{\max,i}\right)_{+}$</span></td><td class="num">−10.0</td></tr>
+                            <tr><td class="term">Default Joint Position</td><td class="def"><span class="math">$\Vert\underline{q} - \underline{q}_{0}\Vert^2$</span></td><td class="num">−1.0</td></tr>
+                            <tr><td class="term">Trot Gait</td><td class="def"><span class="math">$\mathbf{1}\{c_{\scriptscriptstyle\text{LF}}\, c_{\scriptscriptstyle\text{RH}}\,\bar{c}_{\scriptscriptstyle\text{RF}}\,\bar{c}_{\scriptscriptstyle\text{LH}} + \bar{c}_{\scriptscriptstyle\text{LF}}\,\bar{c}_{\scriptscriptstyle\text{RH}}\, c_{\scriptscriptstyle\text{RF}}\, c_{\scriptscriptstyle\text{LH}} = 1\}\;\mathbf{1}\{\Vert\underline{c}\Vert\geq 0.1\}$</span></td><td class="num">1.0</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="group"><th colspan="3" scope="colgroup">Safety-Shield</th></tr>
+                            <tr><td class="term">Linear Velocity Tracking</td><td class="def"><span class="math">$\exp\!\left(-4\,\Vert\underline{v}_{xy}^{\text{cmd}} - \underline{v}_{xy}\Vert^2\right)$</span></td><td class="num">4.0</td></tr>
+                            <tr><td class="term">Yaw Rate Tracking</td><td class="def"><span class="math">$\exp\!\left(-2\,(\omega_{z}^{\text{cmd}} - \omega_{z})^2\right)$</span></td><td class="num">3.0</td></tr>
+                            <tr><td class="term">Action Rate</td><td class="def"><span class="math">$\Vert\underline{a}_{t}^{\text{safe}} - \underline{a}_{t-1}^{\text{safe}}\Vert^2$</span></td><td class="num">−0.01</td></tr>
+                            <tr><td class="term">Action Smoothness</td><td class="def"><span class="math">$\Vert\underline{a}_{t}^{\text{safe}} - 2\,\underline{a}_{t-1}^{\text{safe}} + \underline{a}_{t-2}^{\text{safe}}\Vert^2$</span></td><td class="num">−0.01</td></tr>
+                            <tr><td class="term">Command Limits</td><td class="def"><span class="math">$\sum_i \left(\vert a_{i}^{\text{safe}}\vert - c_{\max,i}\right)^{2}_{+}$</span></td><td class="num">−10.0</td></tr>
+                            <tr><td class="term">Collision</td><td class="def"><span class="math">$\sum_{\iota \in \mathcal{B}_{\text{undesired}}} \mathbf{1}\{\Vert\underline{\rho}_{\iota}\Vert &gt; 0.1\}$</span></td><td class="num">−100.0</td></tr>
+                            <tr><td class="term">Velocity TTC</td><td class="def"><span class="math">$\exp\!\left(-2\,t^{\text{TC}}\right)$</span></td><td class="num">−1.0</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="group"><th colspan="3" scope="colgroup">Navigation</th></tr>
+                            <tr><td class="term">Goal Proximity</td><td class="def"><span class="math">$\left(40\,\mathbf{1}\{d&lt;0.5\} + 15\,\mathbf{1}\{d&lt;1\} + 5\,\mathbf{1}\{d&lt;2\}\right)(t_{\text{rest}}/T)^2$</span></td><td class="num">1.0</td></tr>
+                            <tr><td class="term">Forward Velocity</td><td class="def"><span class="math">$\mathbf{1}\{v_{x}/\Vert\underline{v}_{xy}\Vert&gt;0.2\}\;\mathbf{1}\{d\geq 2\}$</span></td><td class="num">0.5</td></tr>
+                            <tr><td class="term">Backward Velocity</td><td class="def"><span class="math">$\mathbf{1}\{v_{x}/\Vert\underline{v}_{xy}\Vert&lt;-0.2\}\;\mathbf{1}\{d\geq 2\}$</span></td><td class="num">−4.0</td></tr>
+                            <tr><td class="term">Progress</td><td class="def"><span class="math">$\left(d^{\text{prv}} - d\right)_{+}$</span></td><td class="num">20.0</td></tr>
+                            <tr><td class="term">Guide Following</td><td class="def"><span class="math">$\begin{cases}\mathbf{1}\{(\underline{v}_{xy}^{w}/\Vert\underline{v}_{xy}^{w}\Vert)^{\!\top}\underline{u}^{\text{guide}}&gt;0.7\} &amp; \text{if } d\geq 2\\1 &amp; \text{otherwise}\end{cases}$</span></td><td class="num">1.0</td></tr>
+                            <tr><td class="term">Guide Deviation</td><td class="def"><span class="math">$\mathbf{1}\{(\underline{v}_{xy}^{w}/\Vert\underline{v}_{xy}^{w}\Vert)^{\!\top}\underline{u}^{\text{guide}}&lt;0.1\}\;\mathbf{1}\{d\geq 2\}$</span></td><td class="num">−5.0</td></tr>
+                            <tr><td class="term">Time Pressure</td><td class="def"><span class="math">$\exp\!\left(-t_{\text{rest}}\right)\;\mathbf{1}\{d\geq 2\}$</span></td><td class="num">−5.0</td></tr>
+                            <tr><td class="term">Action Rate</td><td class="def"><span class="math">$\Vert\underline{a}_{t}^{\text{nav}} - \underline{a}_{t-1}^{\text{nav}}\Vert^2$</span></td><td class="num">−0.01</td></tr>
+                            <tr><td class="term">Action Smoothness</td><td class="def"><span class="math">$\Vert\underline{a}_{t}^{\text{nav}} - 2\,\underline{a}_{t-1}^{\text{nav}} + \underline{a}_{t-2}^{\text{nav}}\Vert^2$</span></td><td class="num">−0.01</td></tr>
+                            <tr><td class="term">Command Limits</td><td class="def"><span class="math">$\sum_i \left(|a_{i}^{\text{nav}}| - c_{\max,i}\right)_{+}^{2}$</span></td><td class="num">−10.0</td></tr>
+                            <tr><td class="term">Collision</td><td class="def"><span class="math">$\sum_{\iota \in \mathcal{B}_{\text{undesired}}} \mathbf{1}\{\Vert\underline{\rho}_{\iota}\Vert &gt; 0.1\}$</span></td><td class="num">−100.0</td></tr>
+                            <tr><td class="term">Termination</td><td class="def"><span class="math">$\mathbf{1}\{\text{episode terminated}\}\;\mathbf{1}\{d&gt;2\}$</span></td><td class="num">−100.0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="supp-text notation">
+                    <h3 class="supp-subtitle">Notation</h3>
+                    <p><span class="math">$\mathbf{1}\{\cdot\}$</span> denotes the indicator function.</p>
+                    <h4>Locomotion policy</h4>
+                    <ul class="supp-list">
+                        <li><span class="math">$\underline{v}_{xy}$</span> (horizontal) and <span class="math">$v_z$</span> (vertical): the robot's base linear velocity in the body frame.</li>
+                        <li><span class="math">$\underline{\omega}_{xy}$</span> and <span class="math">$\omega_z$</span>: the base angular velocity.</li>
+                        <li><span class="math">$\underline{v}_{xy}^{\text{cmd}} = [v_x^{\text{cmd}}, v_y^{\text{cmd}}]^\top$</span> and <span class="math">$\omega_{z}^{\text{cmd}}$</span>: the commanded linear and yaw velocities, respectively.</li>
+                        <li><span class="math">$\underline{c} = [(\underline{v}_{xy}^{\text{cmd}})^\top,\, \omega_{z}^{\text{cmd}}]^\top$</span>: the full command vector.</li>
+                        <li><span class="math">$\underline{g}_{xy}$</span>: the projected gravity vector onto the body <span class="math">$xy$</span>-plane.</li>
+                        <li><span class="math">$\underline{q}$</span>, <span class="math">$\dot{\underline{q}}$</span>, and <span class="math">$\underline{\tau}$</span>: joint positions, velocities, and applied torques.</li>
+                        <li><span class="math">$\underline{q}_0$</span>: the default joint configuration.</li>
+                        <li><span class="math">$\underline{q}_{\min}, \underline{q}_{\max}, \dot{\underline{q}}_{\max}$</span>: the joint position and velocity limits.</li>
+                        <li><span class="math">$\left(\cdot\right)_{+} = \max(0,\cdot)$</span>: the positive-part operator.</li>
+                        <li><span class="math">$\underline{a}_t^{\text{loco}}$</span> and <span class="math">$\underline{a}_{t-1}^{\text{loco}}$</span>: actions at the current and previous timestep.</li>
+                        <li><span class="math">$c_i \in \{0,1\}$</span>: binary foot contact indicator for each foot <span class="math">$i \in \{\text{LF}, \text{RF}, \text{LH}, \text{RH}\}$</span> (left-front, right-front, left-hind, right-hind), where <span class="math">$c_i = 1$</span> when foot <span class="math">$i$</span> is in contact with the ground and <span class="math">$\bar{c}_i = 1 - c_i$</span>. The Trot Gait reward uses these indicators.</li>
+                    </ul>
+                    <h4>Safety-shield policy</h4>
+                    <ul class="supp-list">
+                        <li><span class="math">$\underline{a}_t^{\text{safe}}$</span> and <span class="math">$\underline{a}_{t-1}^{\text{safe}}$</span>: the actions at time steps <span class="math">$t$</span> and <span class="math">$t{-}1$</span>.</li>
+                        <li><span class="math">$a_i^{\text{safe}}$</span>: individual components of the safety-shield action.</li>
+                        <li><span class="math">$c_{\max,i}$</span>: the corresponding command limits.</li>
+                        <li><span class="math">$\underline{c} = [a_0^{\text{safe}}, a_1^{\text{safe}}, a_2^{\text{safe}}]^\top$</span>: since the safety-shield policy outputs commands for the locomotion policy, this commands the linear velocity <span class="math">$v_x, v_y$</span> and yaw rate <span class="math">$\omega_z$</span>, respectively.</li>
+                        <li><span class="math">$\underline{\rho}_{\iota} \in \mathbb{R}^3$</span>: the contact force on body part <span class="math">$\iota \in \mathcal{B}_{\text{undesired}}$</span> (all links except the feet). The Collision reward counts the number of such body parts whose net contact force magnitude exceeds <span class="math">$0.1\,\mathrm{N}$</span>.</li>
+                        <li><span class="math">$t^{\text{TC}}$</span>: the time-to-collision, computed from ray-based distance measurements along the direction closest to the robot's current velocity. It describes the minimal time-to-collision of the robot to any obstacle.</li>
+                    </ul>
+                    <h4>Navigation policy</h4>
+                    <ul class="supp-list">
+                        <li><span class="math">$d$</span> and <span class="math">$d^{\text{prv}}$</span>: the current distance to the goal and the distance at the previous timestep.</li>
+                        <li><span class="math">$\underline{a}_t^{\text{nav}}$</span>: the navigation actions, i.e., the generated linear velocity and yaw rate commands.</li>
+                        <li><span class="math">$v_{x} / \Vert\underline{v}_{xy}\Vert$</span>: the forward component of the body-frame velocity direction.</li>
+                        <li><span class="math">$\underline{u}^{\text{guide}} \in \mathbb{S}^1 \subset \mathbb{R}^2$</span>: the guiding direction, derived from an occupancy grid-based direction field towards the goal, computed by Dijkstra's algorithm. It is in world frame.</li>
+                        <li><span class="math">$\underline{v}_{xy}^{w}$</span> and <span class="math">$\underline{v}_{xy}^{w}/\Vert\underline{v}_{xy}^{w}\Vert$</span>: the robot's world-frame horizontal velocity and its unit vector. When the robot is far from the goal (<span class="math">$d \geq 2$</span>), Guide Following equals 1 only if <span class="math">$\underline{v}_{xy}^{w}/\Vert\underline{v}_{xy}^{w}\Vert$</span> aligns sufficiently with the guide, and Guide Deviation penalizes misalignment; otherwise Guide Following defaults to 1 and Guide Deviation to 0, so the agent is not penalized near the goal.</li>
+                        <li><span class="math">$t_{\text{rest}}$</span>: the remaining episode time.</li>
+                        <li><span class="math">$T$</span>: the episode length.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Domain Randomization -->
+        <section class="content-section alt-bg" id="domain-randomization">
+            <div class="container">
+                <h2 class="section-title">Domain Randomization</h2>
+                <div class="supp-text">
+                    <p>Table S2 lists the domain randomization applied when training the locomotion, safety-shield, and
+                        navigation policies. All ranges are uniform distributions
+                        <span class="math">$\mathcal{U}(a,b)$</span>. The Policy column indicates the training stages:</p>
+                    <ul class="supp-list">
+                        <li><strong>All</strong> = locomotion, safety-shield, and navigation</li>
+                        <li><strong>Shield &amp; Nav</strong> = safety-shield and navigation only</li>
+                    </ul>
+                    <p>Domain randomization is organized into four timing modes:</p>
+                    <ul class="supp-list">
+                        <li><strong>Startup</strong> parameters are sampled once at environment initialization and held fixed throughout training; each parallel environment instance receives an independent sample, providing diversity across the training batch.</li>
+                        <li><strong>Per-episode</strong> parameters are resampled on every episode reset.</li>
+                        <li><strong>Periodic</strong> applies or randomizes the parameters regularly within an episode.</li>
+                        <li><strong>Per-step</strong> noise is sampled independently at every simulation step. For example, observation noise is applied to the observation vector, the input to the policy network, allowing it to better handle imperfect real-world data and preventing overfitting to simulator dynamics.</li>
+                    </ul>
+                </div>
+                <p class="table-caption" id="table-s2"><strong>Table S2.</strong> Domain randomization parameters used during training.</p>
+                <div class="table-wrap">
+                    <table class="data-table" aria-labelledby="table-s2">
+                        <thead>
+                            <tr><th>Parameter</th><th>Range</th><th>When applied</th><th>Policy</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="group"><th colspan="4" scope="colgroup">Physical Properties</th></tr>
+                            <tr><td class="term">Base mass</td><td class="def">nominal <span class="math">$+\,\delta$</span>; <span class="math">$\delta \in [-1.0,\,{+}2.0]\,\mathrm{kg}$</span></td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Base CoM offset</td><td class="def"><span class="math">$x,y \in [-0.05,\,0.05]\,\mathrm{m}$</span>; <span class="math">$z \in [-0.02,\,0.02]\,\mathrm{m}$</span></td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Joint stiffness (<span class="math">$K_p$</span>)</td><td class="def"><span class="math">$\mathcal{U}(0.9,\,1.1)\times 35.0\,\mathrm{N{\cdot}m/rad}$</span> per joint</td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Joint damping (<span class="math">$K_d$</span>)</td><td class="def"><span class="math">$\mathcal{U}(0.9,\,1.1)\times 0.5\,\mathrm{N{\cdot}m{\cdot}s/rad}$</span> per joint</td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Motor strength</td><td class="def"><span class="math">$\mathcal{U}(0.9,\,1.1)\times$</span> computed torque, per joint</td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Ground static friction</td><td class="def"><span class="math">$\mathcal{U}(0.2,\,1.25)$</span></td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Ground dynamic friction</td><td class="def"><span class="math">$\mathcal{U}(0.2,\,1.25)$</span></td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Ground restitution</td><td class="def"><span class="math">$\mathcal{U}(0.0,\,1.0)$</span></td><td class="nowrap">Startup</td><td class="nowrap">All</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="group"><th colspan="4" scope="colgroup">Initial State</th></tr>
+                            <tr><td class="term">Joint positions</td><td class="def"><span class="math">$\mathcal{U}(0.6,\,1.4)\times\underline{q}_0$</span>, clamped to joint limits</td><td class="nowrap">Per episode</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Base yaw</td><td class="def"><span class="math">$\mathcal{U}(-\pi,\,\pi)\,\mathrm{rad}$</span></td><td class="nowrap">Per episode</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">External force</td><td class="def"><span class="math">$\mathcal{U}(-1.0,\,1.0)\,\mathrm{N}$</span> per axis, applied to base</td><td class="nowrap">Per episode</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">External torque</td><td class="def"><span class="math">$\mathcal{U}(-1.0,\,1.0)\,\mathrm{N{\cdot}m}$</span> per axis, applied to base</td><td class="nowrap">Per episode</td><td class="nowrap">All</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="group"><th colspan="4" scope="colgroup">Random Pushes</th></tr>
+                            <tr><td class="term">Push velocity</td><td class="def"><span class="math">$\mathcal{U}(-1.0,\,1.0)\,\mathrm{m/s}$</span> per axis, every <span class="math">$5\,\mathrm{s}$</span></td><td class="nowrap">Periodic</td><td class="nowrap">All</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="group"><th colspan="4" scope="colgroup">Observation Noise</th></tr>
+                            <tr><td class="term">Angular velocity</td><td class="def"><span class="math">$\mathcal{U}(-0.2,\,0.2)$</span> added to <span class="math">$0.25\,\underline{\omega}$</span></td><td class="nowrap">Per step</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Projected gravity</td><td class="def"><span class="math">$\mathcal{U}(-0.05,\,0.05)$</span> added to projected gravity <span class="math">$\underline{g}$</span> in robot base frame</td><td class="nowrap">Per step</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Joint positions</td><td class="def"><span class="math">$\mathcal{U}(-0.01,\,0.01)\,\mathrm{rad}$</span> added to <span class="math">$\underline{q} - \underline{q}_0$</span></td><td class="nowrap">Per step</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Joint velocities</td><td class="def"><span class="math">$\mathcal{U}(-0.75,\,0.75)$</span> added to <span class="math">$0.05\,\dot{\underline{q}}$</span></td><td class="nowrap">Per step</td><td class="nowrap">All</td></tr>
+                            <tr><td class="term">Ray distances</td><td class="def"><span class="math">$\mathcal{U}(-0.05,\,0.05)$</span> added to distances normalized to <span class="math">$[0,1]$</span></td><td class="nowrap">Per step</td><td class="nowrap">Shield &amp; Nav</td></tr>
+                            <tr><td class="term">LiDAR sensor drift</td><td class="def"><span class="math">$\mathcal{U}(-0.03,\,0.03)\,\mathrm{m}$</span> per axis on sensor position</td><td class="nowrap">Per episode</td><td class="nowrap">Shield &amp; Nav</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reward-Weight Sensitivity -->
+        <section class="content-section" id="sensitivity">
+            <div class="container">
+                <h2 class="section-title">Reward-Weight Sensitivity</h2>
+                <div class="supp-text">
+                    <p>We analyze the sensitivity of the safety-shield policy, the core of the reactive navigation system,
+                        to its two most important reward terms: navigation velocity command tracking
+                        <span class="math">$r_\text{track}$</span> and collision avoidance
+                        <span class="math">$r_\text{collision}$</span> (Sec. III-B of the paper). We vary the corresponding
+                        weights and evaluate the resulting policies using the same environments and metrics as in
+                        Sec. IV-A.1 of the paper. As shown in Table S3, despite large variations in these two weights,
+                        obstacle-avoidance performance remains stable.</p>
+                    <p class="supp-note">Throughout this page, we report success (Succ.), termination on collision (Term.),
+                        and timeout (TO) rates as mean&nbsp;±&nbsp;standard deviation across 10 evaluation runs.</p>
+                </div>
+                <p class="table-caption" id="table-s3"><strong>Table S3.</strong> Sensitivity analysis of the reward terms for navigation-command tracking and collision avoidance. REA-track-<em>x</em> and REA-collision-<em>x</em> denote baselines trained with the corresponding reward weights scaled by a factor of <em>x</em>&nbsp;=&nbsp;0.25 or 2.0 relative to the original values.</p>
+                <div class="table-wrap">
+                    <table class="data-table" aria-labelledby="table-s3">
+                        <thead>
+                            <tr><th>Scene</th><th>System</th><th class="num">Succ. (%)</th><th class="num">Term. (%)</th><th class="num">TO (%)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th class="scene" rowspan="5" scope="rowgroup"><span class="env">ScaSparse</span></th><td>REA</td><td class="num">87.9 ± 2.1</td><td class="num">12.1 ± 2.1</td><td class="num">0.0 ± 0.0</td></tr>
+                            <tr><td>REA-collision-0.25</td><td class="num">93.9 ± 2.1</td><td class="num">6.1 ± 2.1</td><td class="num">0.0 ± 0.0</td></tr>
+                            <tr><td>REA-collision-2.0</td><td class="num">89.7 ± 3.4</td><td class="num">10.0 ± 3.1</td><td class="num">0.3 ± 0.5</td></tr>
+                            <tr><td>REA-track-0.25</td><td class="num">88.0 ± 4.2</td><td class="num">12.0 ± 4.2</td><td class="num">0.0 ± 0.0</td></tr>
+                            <tr><td>REA-track-2.0</td><td class="num">92.6 ± 2.9</td><td class="num">7.4 ± 2.9</td><td class="num">0.0 ± 0.0</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr><th class="scene" rowspan="5" scope="rowgroup"><span class="env">ScaDense</span></th><td>REA</td><td class="num">83.4 ± 2.7</td><td class="num">16.6 ± 2.7</td><td class="num">0.0 ± 0.0</td></tr>
+                            <tr><td>REA-collision-0.25</td><td class="num">84.9 ± 3.5</td><td class="num">15.0 ± 3.4</td><td class="num">0.1 ± 0.3</td></tr>
+                            <tr><td>REA-collision-2.0</td><td class="num">84.8 ± 2.8</td><td class="num">14.3 ± 3.0</td><td class="num">0.9 ± 0.7</td></tr>
+                            <tr><td>REA-track-0.25</td><td class="num">78.6 ± 2.9</td><td class="num">20.9 ± 3.1</td><td class="num">0.5 ± 0.8</td></tr>
+                            <tr><td>REA-track-2.0</td><td class="num">84.5 ± 3.8</td><td class="num">15.5 ± 3.8</td><td class="num">0.0 ± 0.0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety-Shield Ablation -->
+        <section class="content-section alt-bg" id="shield-ablation">
+            <div class="container">
+                <h2 class="section-title">Safety-Shield Ablation</h2>
+                <div class="supp-text">
+                    <p>To assess the necessity of the safety-shield policy, we train a navigation policy with basic
+                        obstacle-avoidance ability directly on top of the pretrained locomotion policy, without the
+                        safety-shield policy in between. We denote this baseline as <strong>REASAN-no-shield</strong> and
+                        compare it with the full REASAN system in the obstacle-avoidance environments
+                        (<span class="env">ScaSparse</span> and <span class="env">ScaDense</span>) and the navigation
+                        environments (<span class="env">Maze</span> and <span class="env">DyMaze</span>) of the paper, where
+                        goal positions are provided. As shown in Table S4, the baseline without the safety-shield policy
+                        consistently underperforms the complete system. In particular, it exhibits a significantly higher
+                        termination (collision) rate.</p>
+                </div>
+                <p class="table-caption" id="table-s4"><strong>Table S4.</strong> Ablation on the safety-shield module.</p>
+                <div class="table-wrap">
+                    <table class="data-table" aria-labelledby="table-s4">
+                        <thead>
+                            <tr><th>Scene</th><th>System</th><th class="num">Succ. (%)</th><th class="num">Term. (%)</th><th class="num">TO (%)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th class="scene" rowspan="2" scope="rowgroup"><span class="env">ScaSparse</span></th><td>REASAN</td><td class="num">90.1 ± 2.3</td><td class="num">9.9 ± 2.3</td><td class="num">0.0 ± 0.0</td></tr>
+                            <tr><td>REASAN-no-shield</td><td class="num">74.8 ± 3.1</td><td class="num">25.2 ± 3.1</td><td class="num">0.0 ± 0.0</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr><th class="scene" rowspan="2" scope="rowgroup"><span class="env">ScaDense</span></th><td>REASAN</td><td class="num">80.6 ± 3.6</td><td class="num">18.8 ± 3.7</td><td class="num">0.6 ± 0.8</td></tr>
+                            <tr><td>REASAN-no-shield</td><td class="num">63.1 ± 5.8</td><td class="num">36.7 ± 5.7</td><td class="num">0.2 ± 0.4</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr><th class="scene" rowspan="2" scope="rowgroup"><span class="env">Maze</span></th><td>REASAN</td><td class="num">96.7 ± 2.8</td><td class="num">0.7 ± 1.2</td><td class="num">2.6 ± 2.0</td></tr>
+                            <tr><td>REASAN-no-shield</td><td class="num">82.5 ± 4.7</td><td class="num">14.4 ± 3.1</td><td class="num">3.1 ± 1.9</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr><th class="scene" rowspan="2" scope="rowgroup"><span class="env">DyMaze</span></th><td>REASAN</td><td class="num">66.4 ± 3.9</td><td class="num">23.4 ± 2.3</td><td class="num">10.2 ± 2.7</td></tr>
+                            <tr><td>REASAN-no-shield</td><td class="num">49.9 ± 4.4</td><td class="num">40.2 ± 4.6</td><td class="num">9.9 ± 2.8</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Behavioral Boundary -->
+        <section class="content-section" id="behavioral-boundary">
+            <div class="container">
+                <h2 class="section-title">Behavioral Boundary</h2>
+                <div class="supp-text">
+                    <p>To give more insight into the behavioral boundary of the system, we evaluate REASAN in three
+                        scenarios with obstacles approaching from the front, from behind, and from the sides at five levels
+                        of speed (Fig. S1). As reported in Table S5, the system achieves satisfactory performance up to an
+                        obstacle speed of 1.0&nbsp;m/s. Its performance starts to decline at 1.5&nbsp;m/s and deteriorates
+                        markedly at 2.0&nbsp;m/s and 2.5&nbsp;m/s. This observation is consistent with the training
+                        configuration, where obstacle speeds were randomized between 0.5&nbsp;m/s and 1.2&nbsp;m/s.</p>
+                </div>
+            </div>
+            <div class="container-wide">
+                <figure class="supp-figure">
+                    <div class="fig-grid cols-3">
+                        <div class="fig-item"><img src="static/images/supplementary/behavior_boundary_scene_1.jpg" alt="Simulated corridor with an obstacle approaching the robot from the front" width="1600" height="859" loading="lazy"><span class="fig-label">(a) Front</span></div>
+                        <div class="fig-item"><img src="static/images/supplementary/behavior_boundary_scene_2.jpg" alt="Simulated corridor with an obstacle approaching the robot from behind" width="1600" height="859" loading="lazy"><span class="fig-label">(b) Behind</span></div>
+                        <div class="fig-item"><img src="static/images/supplementary/behavior_boundary_scene_3.jpg" alt="Simulated corridor with obstacles crossing the robot path from the sides" width="1600" height="859" loading="lazy"><span class="fig-label">(c) Lateral</span></div>
+                    </div>
+                    <figcaption><strong>Figure S1.</strong> Behavioral boundary scenarios. Green spheres and red arrows denote goal positions and obstacle velocities, respectively.</figcaption>
+                </figure>
+            </div>
+            <div class="container">
+                <p class="table-caption" id="table-s5"><strong>Table S5.</strong> Behavioral boundary: outcome rates for different obstacle speeds and scenarios.</p>
+                <div class="table-wrap">
+                    <table class="data-table" aria-labelledby="table-s5">
+                        <thead>
+                            <tr><th>Scenario</th><th>Obstacle speed</th><th class="num">0.5 m/s</th><th class="num">1.0 m/s</th><th class="num">1.5 m/s</th><th class="num">2.0 m/s</th><th class="num">2.5 m/s</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th class="scene" rowspan="3" scope="rowgroup">Front</th><td>Succ. (%)</td><td class="num">92.7 ± 2.2</td><td class="num">78.8 ± 3.3</td><td class="num">49.0 ± 3.4</td><td class="num">21.8 ± 4.6</td><td class="num">14.6 ± 2.5</td></tr>
+                            <tr><td>Term. (%)</td><td class="num">6.9 ± 2.3</td><td class="num">24.1 ± 2.2</td><td class="num">51.0 ± 3.4</td><td class="num">78.2 ± 4.6</td><td class="num">85.4 ± 2.5</td></tr>
+                            <tr><td>TO (%)</td><td class="num">0.4 ± 0.5</td><td class="num">2.1 ± 1.6</td><td class="num">0.0 ± 0.0</td><td class="num">0.0 ± 0.0</td><td class="num">0.0 ± 0.0</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr><th class="scene" rowspan="3" scope="rowgroup">Behind</th><td>Succ. (%)</td><td class="num">99.8 ± 0.4</td><td class="num">97.8 ± 1.2</td><td class="num">83.8 ± 4.0</td><td class="num">57.1 ± 8.1</td><td class="num">3.5 ± 1.8</td></tr>
+                            <tr><td>Term. (%)</td><td class="num">0.0 ± 0.0</td><td class="num">2.2 ± 1.2</td><td class="num">16.2 ± 4.0</td><td class="num">42.9 ± 8.1</td><td class="num">96.5 ± 1.8</td></tr>
+                            <tr><td>TO (%)</td><td class="num">0.2 ± 0.4</td><td class="num">0.0 ± 0.0</td><td class="num">0.0 ± 0.0</td><td class="num">0.0 ± 0.0</td><td class="num">0.0 ± 0.0</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr><th class="scene" rowspan="3" scope="rowgroup">Lateral</th><td>Succ. (%)</td><td class="num">87.1 ± 4.0</td><td class="num">75.4 ± 3.6</td><td class="num">63.9 ± 6.3</td><td class="num">22.6 ± 3.9</td><td class="num">7.3 ± 2.2</td></tr>
+                            <tr><td>Term. (%)</td><td class="num">12.1 ± 3.8</td><td class="num">20.8 ± 3.5</td><td class="num">34.2 ± 6.3</td><td class="num">76.9 ± 3.7</td><td class="num">92.6 ± 2.1</td></tr>
+                            <tr><td>TO (%)</td><td class="num">0.8 ± 0.8</td><td class="num">3.8 ± 1.8</td><td class="num">1.9 ± 1.2</td><td class="num">0.5 ± 0.5</td><td class="num">0.1 ± 0.3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Generalization -->
+        <section class="content-section alt-bg" id="navigation-generalization">
+            <div class="container">
+                <h2 class="section-title">Navigation Generalization</h2>
+                <div class="supp-text">
+                    <p>To evaluate the generalization of the navigation policy, the paper uses
+                        <span class="env">CurMaze</span>, a static benchmark with randomly generated curved walls,
+                        corridors, and additional dead ends. As shown in Fig. S2, it differs substantially from the training
+                        environments of the navigation policy. The corresponding results are reported in Table II(b) of the
+                        paper.</p>
+                </div>
+            </div>
+            <div class="container-wide">
+                <figure class="supp-figure">
+                    <div class="fig-grid cols-3">
+                        <div class="fig-item"><img src="static/images/supplementary/nav_eval_new_1.jpg" alt="CurMaze evaluation scene with curved walls, example 1" width="1400" height="727" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/nav_eval_new_2.jpg" alt="CurMaze evaluation scene with curved walls, example 2" width="1400" height="727" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/nav_eval_new_3.jpg" alt="CurMaze evaluation scene with curved walls, example 3" width="1400" height="727" loading="lazy"></div>
+                    </div>
+                    <p class="fig-row-label">(a) Evaluation scenes from <span class="env">CurMaze</span> (curved maze).</p>
+                    <div class="fig-grid cols-3 centered">
+                        <div class="fig-item"><img src="static/images/supplementary/nav_train_1.jpg" alt="Training environment for the navigation policy, example 1" width="1400" height="727" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/nav_train_2.jpg" alt="Training environment for the navigation policy, example 2" width="1400" height="727" loading="lazy"></div>
+                    </div>
+                    <p class="fig-row-label">(b) Training environments for the navigation policy.</p>
+                    <figcaption><strong>Figure S2.</strong> Comparison of the <span class="env">CurMaze</span> evaluation scenes and the training environments for the navigation policy.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- LiDAR Frame Aggregation -->
+        <section class="content-section" id="lidar-aggregation">
+            <div class="container">
+                <h2 class="section-title">LiDAR Frame Aggregation</h2>
+                <div class="supp-text">
+                    <p>Due to the non-repetitive scan pattern of the Livox Mid-360, using temporal exteroceptive inputs is
+                        necessary for scene perception completeness, not for the prediction of obstacle motion (Fig. S3).
+                        REASAN aggregates a window of 15 LiDAR frames, which provides sufficient information for the
+                        exteroceptive estimator while avoiding the influence of older frames in reactive navigation under
+                        dynamic and complex scenarios.</p>
+                </div>
+                <figure class="supp-figure">
+                    <div class="fig-grid cols-2">
+                        <div class="fig-item"><img src="static/images/supplementary/lidar_accum_1_frame.jpg" alt="Point cloud from 1 LiDAR frame" width="1400" height="647" loading="lazy"><span class="fig-label">(a) 1 frame</span></div>
+                        <div class="fig-item"><img src="static/images/supplementary/lidar_accum_5_frame.jpg" alt="Point cloud aggregated over 5 LiDAR frames" width="1400" height="647" loading="lazy"><span class="fig-label">(b) 5 frames</span></div>
+                        <div class="fig-item"><img src="static/images/supplementary/lidar_accum_10_frame.jpg" alt="Point cloud aggregated over 10 LiDAR frames" width="1400" height="647" loading="lazy"><span class="fig-label">(c) 10 frames</span></div>
+                        <div class="fig-item"><img src="static/images/supplementary/lidar_accum_15_frame.jpg" alt="Point cloud aggregated over 15 LiDAR frames" width="1400" height="647" loading="lazy"><span class="fig-label">(d) 15 frames</span></div>
+                    </div>
+                    <figcaption><strong>Figure S3.</strong> Point clouds aggregated over 1, 5, 10, and 15 frames of the Livox Mid-360.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Parameter Counts -->
+        <section class="content-section alt-bg" id="parameter-counts">
+            <div class="container">
+                <h2 class="section-title">Parameter Counts</h2>
+                <div class="supp-text">
+                    <p>Table S6 reports the parameter counts of all neural networks in the system, together with a breakdown
+                        by network component. By the standards of modern robot learning systems, these models are small.</p>
+                </div>
+                <p class="table-caption" id="table-s6"><strong>Table S6.</strong> Parameter count of each module.</p>
+                <div class="table-wrap">
+                    <table class="data-table" aria-labelledby="table-s6">
+                        <thead>
+                            <tr><th>Module</th><th>Component</th><th class="num">Parameters</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="total"><th class="scene" rowspan="3" scope="rowgroup">Locomotion Policy</th><td>Total</td><td class="num">0.61 M</td></tr>
+                            <tr><td>Actor: MLP</td><td class="num">0.30 M</td></tr>
+                            <tr><td>Actor: LSTM</td><td class="num">0.31 M</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="total"><th class="scene" rowspan="4" scope="rowgroup">Safety-Shield/Navigation Policy</th><td>Total</td><td class="num">0.78 M</td></tr>
+                            <tr><td>Ray Encoder (1D CNN)</td><td class="num">0.14 M</td></tr>
+                            <tr><td>Actor: MLP</td><td class="num">0.30 M</td></tr>
+                            <tr><td>Actor: LSTM</td><td class="num">0.34 M</td></tr>
+                        </tbody>
+                        <tbody>
+                            <tr class="total"><th class="scene" rowspan="6" scope="rowgroup">Exteroceptive Estimation Module</th><td>Total</td><td class="num">2.14 M</td></tr>
+                            <tr><td>1D CNN Encoder</td><td class="num">4.56 K</td></tr>
+                            <tr><td>Token Projection</td><td class="num">61.6 K</td></tr>
+                            <tr><td>Position Encoding</td><td class="num">23.5 K</td></tr>
+                            <tr><td>Transformer Encoder</td><td class="num">0.59 M</td></tr>
+                            <tr><td>U-Net</td><td class="num">1.45 M</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Onboard Profiling -->
+        <section class="content-section" id="profiling">
+            <div class="container">
+                <h2 class="section-title">Onboard Profiling</h2>
+                <div class="supp-text">
+                    <p>Fig. S4 reports the onboard computational breakdown on the NVIDIA Jetson AGX Orin, recorded over
+                        approximately 2 minutes while the robot cycled between two goals with obstacles in between. The
+                        control loop remains stable at around 50&nbsp;Hz, consistent with the measured per-iteration loop
+                        time. The exteroceptive estimator is the slowest module, consuming about 4&nbsp;ms per iteration. In
+                        principle, this supports an inference rate above 200&nbsp;Hz, but we cap it at 50&nbsp;Hz to match
+                        training. The three policy modules are faster; the navigation and safety-shield modules are slightly
+                        slower than the locomotion module, consistent with their larger parameter counts in Table S6. LiDAR
+                        preprocessing takes less than 1&nbsp;ms per frame and is therefore negligible relative to network
+                        inference. The small oscillations are likely caused by variation in the number of valid points
+                        produced by the Mid-360 scan pattern.</p>
+                    <p>CPU usage of the learned modules is low and does not saturate a single core, while RESPLE uses about
+                        two CPU cores out of twelve. Memory usage of each module stays below 2&nbsp;GB, with 64&nbsp;GB of
+                        shared memory available in total. Overall GPU utilization is around 20%. These statistics indicate a
+                        lightweight deployment pipeline that comfortably satisfies the real-time requirement.</p>
+                </div>
+            </div>
+            <div class="container-wide">
+                <figure class="supp-figure">
+                    <div class="fig-grid cols-4">
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_frequency.png" alt="Plot of control loop frequency over time for each module" width="900" height="900" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_loop_duration.png" alt="Plot of control loop duration over time for each module" width="900" height="900" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_inference.png" alt="Plot of network inference duration over time for each module" width="900" height="900" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_preprocess.png" alt="Plot of ray estimation preprocessing duration over time" width="900" height="900" loading="lazy"></div>
+                    </div>
+                    <div class="fig-grid cols-332">
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_cpu.png" alt="Plot of per-process CPU usage over time" width="1350" height="900" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_memory.png" alt="Plot of per-process memory usage over time" width="1350" height="900" loading="lazy"></div>
+                        <div class="fig-item"><img src="static/images/supplementary/profiling_gpu.png" alt="Plot of GPU utilization over time" width="900" height="900" loading="lazy"></div>
+                    </div>
+                    <figcaption><strong>Figure S4.</strong> System profiling onboard the NVIDIA Jetson AGX Orin. <span class="env">Loco</span>: locomotion module; <span class="env">Shield</span>: safety-shield module; <span class="env">Nav</span>: navigation module; <span class="env">Percep</span>: exteroceptive estimation module; <span class="env">RESPLE</span>: LiDAR-inertial odometry system.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <p>© 2024 REASAN Project. Built with ❤️ by the ASIG Lab.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Render the $...$ formulas with KaTeX
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof renderMathInElement !== 'function') return;
+            renderMathInElement(document.querySelector('main'), {
+                delimiters: [{ left: '$', right: '$', display: false }],
+                throwOnError: false
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -25,6 +25,8 @@
     <!-- Styles -->
     <link rel="stylesheet" href="static/css/index.css">
 
+    <script src="static/js/index.js" defer></script>
+
     <style>
         /* CAD Models Page Specific Styles */
         .model-viewer-container {
@@ -321,36 +323,60 @@
 
 <body>
 
-    <!-- Sidebar Navigation -->
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar-content">
-            <nav class="sidebar-nav">
-                <ul>
-                    <!-- ASIG Lab logo as first item -->
-                    <li>
-                        <a href="https://asig-x.github.io/" class="sidebar-logo external-link">
-                            <img src="static/images/asig_logo.png" alt="ASIG Lab">
-                            <span>ASIG Lab</span>
-                        </a>
-                    </li>
+    <a class="skip-link" href="#home">Skip to content</a>
 
-                    <!-- Content navigation -->
-                    <li><a href="index.html#home" class="sidebar-link"><i class="fas fa-home"></i><span>Home</span></a>
-                    </li>
-                    <li><a href="index.html#abstract" class="sidebar-link"><i
-                                class="fas fa-file-alt"></i><span>Abstract</span></a></li>
-                    <li><a href="index.html#pipeline" class="sidebar-link"><i
-                                class="fas fa-project-diagram"></i><span>System Pipeline</span></a></li>
-                    <li><a href="index.html#videos" class="sidebar-link"><i
-                                class="fas fa-video"></i><span>Experiments</span></a></li>
-                    <li><a href="index.html#citation" class="sidebar-link"><i
-                                class="fas fa-quote-right"></i><span>Citation</span></a></li>
-                    <li><a href="cad-models.html" class="sidebar-link active"><i class="fas fa-cube"></i><span>CAD
-                                Models</span></a></li>
-                </ul>
-            </nav>
+    <!-- Top Navigation -->
+    <header class="site-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <div class="nav-identity">
+                <a class="nav-lab" href="https://asig-x.github.io/" aria-label="ASIG Lab">
+                    <img src="static/images/asig_logo.png" alt="" width="36" height="36">
+                    <span>ASIG Lab</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a class="nav-brand" href="index.html#home">REASAN</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a class="nav-link" href="index.html#abstract">Abstract</a>
+                <a class="nav-link" href="index.html#pipeline">System Pipeline</a>
+                <a class="nav-link" href="index.html#videos">Experiments</a>
+                <a class="nav-link" href="index.html#citation">Citation</a>
+                <a class="nav-link is-active" href="cad-models.html" aria-current="page">CAD Models</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a class="nav-link" href="supplementary.html">Supplementary</a>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Open navigation"
+                aria-controls="mobile-navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile navigation drawer -->
+    <dialog class="nav-drawer" id="mobile-navigation" aria-labelledby="mobile-nav-title">
+        <div class="drawer-heading">
+            <a class="nav-brand" id="mobile-nav-title" href="index.html#home">REASAN</a>
+            <button class="nav-close" type="button" aria-label="Close navigation">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12M6 18 18 6"></path>
+                </svg>
+            </button>
         </div>
-    </div>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a class="nav-link" href="index.html#abstract">Abstract</a>
+            <a class="nav-link" href="index.html#pipeline">System Pipeline</a>
+            <a class="nav-link" href="index.html#videos">Experiments</a>
+            <a class="nav-link" href="index.html#citation">Citation</a>
+            <a class="nav-link is-active" href="cad-models.html" aria-current="page">CAD Models</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a class="nav-link" href="supplementary.html">Supplementary</a>
+        </nav>
+        <a class="drawer-lab" href="https://asig-x.github.io/">ASIG Lab <span aria-hidden="true">↗</span></a>
+    </dialog>
 
     <!-- Main Content -->
     <main class="main-content">
